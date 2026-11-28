@@ -9,10 +9,17 @@ import {
   Zap,
   TrendingUp,
   Heart,
+  Star,
 } from "lucide-react";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
+import { testimonials } from "@/data/testimonials";
 import ValuationForm from "./ValuationForm";
 import SellFAQ from "./SellFAQ";
+
+const sellerTestimonials = [
+  testimonials.find((t) => t.role === "Seller")!,
+  testimonials.find((t) => t.role === "Homeowner")!,
+];
 
 export const metadata: Metadata = {
   title: "Sell Your Property",
@@ -201,8 +208,61 @@ export default function SellPage() {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* Seller Testimonials */}
       <section className="py-20 bg-brand-cream">
+        <div className="max-w-5xl mx-auto px-4">
+          <SectionHeader
+            eyebrow="Success Stories"
+            title="What Our Sellers Say"
+          />
+          <div className="mt-12 space-y-6">
+            {sellerTestimonials.map((t) => (
+              <div
+                key={t.id}
+                className="bg-white rounded-xl shadow-card p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start"
+              >
+                <div className="flex-1 relative">
+                  <span className="absolute -top-2 -left-2 font-display text-6xl text-brand-gold/15 leading-none select-none">
+                    &ldquo;
+                  </span>
+                  <div className="flex gap-0.5 mb-3">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="w-4 h-4 fill-brand-gold text-brand-gold"
+                      />
+                    ))}
+                  </div>
+                  <p className="font-display italic text-brand-navy leading-relaxed">
+                    {t.content}
+                  </p>
+                </div>
+                <div className="flex md:flex-col items-center gap-3 md:w-36 flex-shrink-0 md:text-center">
+                  <Image
+                    src={t.photo}
+                    alt={t.name}
+                    width={56}
+                    height={56}
+                    className="rounded-full object-cover"
+                  />
+                  <div>
+                    <p className="font-semibold text-brand-navy text-sm">
+                      {t.name}
+                    </p>
+                    <p className="text-brand-slate text-xs">{t.role}</p>
+                    <p className="text-brand-slate text-xs">
+                      {t.propertyType} &middot; {t.location}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4">
           <SectionHeader
             eyebrow="Common Questions"

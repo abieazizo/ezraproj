@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -41,6 +41,18 @@ export default function PropertyGallery({
     setMobileIndex((prev) => (prev - 1 + images.length) % images.length);
   const goMobileNext = () =>
     setMobileIndex((prev) => (prev + 1) % images.length);
+
+  const touchStartX = useRef(0);
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) goMobileNext();
+      else goMobilePrev();
+    }
+  };
 
   // Keyboard support
   useEffect(() => {
@@ -132,7 +144,11 @@ export default function PropertyGallery({
       </div>
 
       {/* Mobile single image carousel */}
-      <div className="md:hidden relative rounded-xl overflow-hidden h-[300px]">
+      <div
+        className="md:hidden relative rounded-xl overflow-hidden h-[300px]"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         <Image
           src={images[mobileIndex]}
           alt={`${title} - ${mobileIndex + 1}`}
