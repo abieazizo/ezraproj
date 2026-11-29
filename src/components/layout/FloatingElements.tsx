@@ -41,7 +41,7 @@ export default function FloatingElements() {
       >
         <MessageCircle className="h-6 w-6" />
         {/* Pulse ring */}
-        <span className="absolute inset-0 rounded-full animate-ping bg-[#25D366]/30 pointer-events-none" />
+        <span className="absolute inset-0 rounded-full animate-pulse bg-[#25D366]/20 pointer-events-none" />
       </motion.a>
 
       {/* Back to Top Button */}
