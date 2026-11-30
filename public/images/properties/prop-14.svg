@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="pg13" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a2828"/>
+      <stop offset="100%" stop-color="#184040"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#pg13)"/>
+  
+    <rect x="120" y="520" width="960" height="32" fill="#C9A84C" opacity="0.1"/>
+    <line x1="120" y1="520" x2="120" y2="680" stroke="#C9A84C" opacity="0.08" stroke-width="2"/>
+    <line x1="1080" y1="520" x2="1080" y2="680" stroke="#C9A84C" opacity="0.08" stroke-width="2"/>
+    <line x1="180" y1="552" x2="180" y2="680" stroke="#C9A84C" opacity="0.06" stroke-width="1.5"/><line x1="294" y1="552" x2="294" y2="680" stroke="#C9A84C" opacity="0.06" stroke-width="1.5"/><line x1="407.99999999999994" y1="552" x2="407.99999999999994" y2="680" stroke="#C9A84C" opacity="0.06" stroke-width="1.5"/><line x1="522.0000000000001" y1="552" x2="522.0000000000001" y2="680" stroke="#C9A84C" opacity="0.06" stroke-width="1.5"/><line x1="636" y1="552" x2="636" y2="680" stroke="#C9A84C" opacity="0.06" stroke-width="1.5"/><line x1="750" y1="552" x2="750" y2="680" stroke="#C9A84C" opacity="0.06" stroke-width="1.5"/><line x1="864.0000000000001" y1="552" x2="864.0000000000001" y2="680" stroke="#C9A84C" opacity="0.06" stroke-width="1.5"/><line x1="978.0000000000001" y1="552" x2="978.0000000000001" y2="680" stroke="#C9A84C" opacity="0.06" stroke-width="1.5"/>
+    <line x1="120" y1="680" x2="1080" y2="680" stroke="#C9A84C" opacity="0.08" stroke-width="2"/>
+    <circle cx="600" cy="280" r="96" fill="#60c4b4" opacity="0.06"/>
+  
+</svg>

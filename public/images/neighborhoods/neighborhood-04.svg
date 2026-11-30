@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="n_neighborhood-04" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#2a2a4e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#n_neighborhood-04)"/>
+  
+      <rect x="180" y="120" width="240" height="520" fill="none" stroke="#C9A84C" opacity="0.06" stroke-width="1.5" rx="3"/>
+      <rect x="210" y="176" width="36" height="80" fill="#C9A84C" opacity="0.08" rx="1"/><rect x="270" y="176" width="36" height="80" fill="#C9A84C" opacity="0.08" rx="1"/><rect x="330" y="176" width="36" height="80" fill="#C9A84C" opacity="0.08" rx="1"/><rect x="210" y="320" width="36" height="80" fill="#C9A84C" opacity="0.08" rx="1"/><rect x="270" y="320" width="36" height="80" fill="#C9A84C" opacity="0.08" rx="1"/><rect x="330" y="320" width="36" height="80" fill="#C9A84C" opacity="0.08" rx="1"/><rect x="210" y="463.99999999999994" width="36" height="80" fill="#C9A84C" opacity="0.08" rx="1"/><rect x="270" y="463.99999999999994" width="36" height="80" fill="#C9A84C" opacity="0.08" rx="1"/><rect x="330" y="463.99999999999994" width="36" height="80" fill="#C9A84C" opacity="0.08" rx="1"/>
+    
+</svg>

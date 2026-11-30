@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="n_neighborhood-03" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f2027"/>
+      <stop offset="100%" stop-color="#203a43"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#n_neighborhood-03)"/>
+  
+      <rect x="60" y="240" width="48" height="400" fill="#C9A84C" opacity="0.07"/>
+      <rect x="132" y="160" width="60" height="480" fill="#C9A84C" opacity="0.06"/>
+      <rect x="216" y="120" width="42.00000000000001" height="520" fill="#C9A84C" opacity="0.08"/>
+      <rect x="288" y="200" width="72" height="440.00000000000006" fill="#C9A84C" opacity="0.05"/>
+      <path d="M0,656 Q150,624 300,656 Q450,688 600,656" fill="none" stroke="#C9A84C" opacity="0.08" stroke-width="1.5"/>
+    
+</svg>

@@ -5,17 +5,17 @@ import { listings } from "@/data/listings";
 
 const typeImages: Record<string, string> = {
   Apartments:
-    "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&auto=format&q=80",
+    "/images/types/type-apartment.svg",
   Villas:
-    "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&auto=format&q=80",
+    "/images/types/type-villa.svg",
   Penthouses:
-    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&auto=format&q=80",
+    "/images/types/type-penthouse.svg",
   Townhouses:
-    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&auto=format&q=80",
+    "/images/types/type-townhouse.svg",
   Commercial:
-    "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&auto=format&q=80",
+    "/images/types/type-commercial.svg",
   Land:
-    "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&auto=format&q=80",
+    "/images/types/type-land.svg",
 };
 
 const typeToSlug: Record<string, string> = {

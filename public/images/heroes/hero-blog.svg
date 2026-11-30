@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="600" viewBox="0 0 1920 600">
+  <defs>
+    <linearGradient id="h_hero-blog" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1a20"/>
+      <stop offset="50%" stop-color="#1a3040"/>
+      <stop offset="100%" stop-color="#2a4a5a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="600" fill="url(#h_hero-blog)"/>
+  
+      <rect x="1344" y="120" width="153.6" height="300" fill="#C9A84C" opacity="0.05" rx="1"/>
+      <rect x="1536" y="180" width="115.19999999999999" height="240" fill="#C9A84C" opacity="0.04" rx="1"/>
+      <polyline points="1382.3999999999999,390 1459.2,240 1574.3999999999999,300 1651.2,150" fill="none" stroke="#C9A84C" opacity="0.08" stroke-width="1.5"/>
+    
+</svg>

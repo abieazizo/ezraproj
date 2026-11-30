@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="pg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c1810"/>
+      <stop offset="100%" stop-color="#5a3828"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#pg2)"/>
+  
+    <rect x="240" y="80" width="720" height="640" fill="#C9A84C" opacity="0.04" rx="4"/>
+    <rect x="300" y="120" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="456" y="120" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="612" y="120" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="768" y="120" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="300" y="232.00000000000003" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="456" y="232.00000000000003" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="612" y="232.00000000000003" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="768" y="232.00000000000003" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="300" y="344.00000000000006" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="456" y="344.00000000000006" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="612" y="344.00000000000006" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="768" y="344.00000000000006" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="300" y="456.00000000000006" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="456" y="456.00000000000006" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="612" y="456.00000000000006" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="768" y="456.00000000000006" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="300" y="568.0000000000001" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="456" y="568.0000000000001" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="612" y="568.0000000000001" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/><rect x="768" y="568.0000000000001" width="96" height="64" fill="#C9A84C" opacity="0.1" rx="2"/>
+  
+</svg>

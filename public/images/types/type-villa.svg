@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="t_type-villa" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c1810"/>
+      <stop offset="100%" stop-color="#5a3828"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#t_type-villa)"/>
+  
+      <polygon points="80,300 80,175 200,75 320,175 320,300" fill="none" stroke="#C9A84C" opacity="0.12" stroke-width="2"/>
+      <rect x="152" y="225" width="40" height="75" fill="#C9A84C" opacity="0.1" rx="1"/>
+      <rect x="220.00000000000003" y="200" width="48" height="40" fill="#C9A84C" opacity="0.08" rx="1"/>
+      <line x1="40" y1="300" x2="360" y2="300" stroke="#C9A84C" opacity="0.08" stroke-width="1"/>
+    
+</svg>

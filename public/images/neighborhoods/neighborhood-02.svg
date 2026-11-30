@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="n_neighborhood-02" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#152A52"/>
+      <stop offset="100%" stop-color="#2a5a8c"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#n_neighborhood-02)"/>
+  
+      <path d="M300,240 Q180,120 90,240" fill="none" stroke="#C9A84C" opacity="0.1" stroke-width="2"/>
+      <path d="M300,240 Q420,120 510,240" fill="none" stroke="#C9A84C" opacity="0.1" stroke-width="2"/>
+      <line x1="300" y1="240" x2="300" y2="600" stroke="#C9A84C" opacity="0.08" stroke-width="2.5"/>
+      <ellipse cx="300" cy="600" rx="210" ry="40" fill="#C9A84C" opacity="0.04"/>
+    
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="pg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d1b4e"/>
+      <stop offset="100%" stop-color="#1a1a3e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#pg5)"/>
+  
+    <polygon points="120,90 145,120 120,150 95,120" fill="#C9A84C" opacity="0.06"/><polygon points="360.00000000000006,90 385.00000000000006,120 360.00000000000006,150 335.00000000000006,120" fill="#C9A84C" opacity="0.06"/><polygon points="600,90 625,120 600,150 575,120" fill="#C9A84C" opacity="0.06"/><polygon points="840.0000000000001,90 865.0000000000001,120 840.0000000000001,150 815.0000000000001,120" fill="#C9A84C" opacity="0.06"/><polygon points="1080,90 1105,120 1080,150 1055,120" fill="#C9A84C" opacity="0.06"/><polygon points="240,266 265,296 240,326 215,296" fill="#C9A84C" opacity="0.06"/><polygon points="480,266 505,296 480,326 455,296" fill="#C9A84C" opacity="0.06"/><polygon points="720,266 745,296 720,326 695,296" fill="#C9A84C" opacity="0.06"/><polygon points="960,266 985,296 960,326 935,296" fill="#C9A84C" opacity="0.06"/><polygon points="1200,266 1225,296 1200,326 1175,296" fill="#C9A84C" opacity="0.06"/><polygon points="120,442 145,472 120,502 95,472" fill="#C9A84C" opacity="0.06"/><polygon points="360.00000000000006,442 385.00000000000006,472 360.00000000000006,502 335.00000000000006,472" fill="#C9A84C" opacity="0.06"/><polygon points="600,442 625,472 600,502 575,472" fill="#C9A84C" opacity="0.06"/><polygon points="840.0000000000001,442 865.0000000000001,472 840.0000000000001,502 815.0000000000001,472" fill="#C9A84C" opacity="0.06"/><polygon points="1080,442 1105,472 1080,502 1055,472" fill="#C9A84C" opacity="0.06"/><polygon points="240,618 265,648 240,678 215,648" fill="#C9A84C" opacity="0.06"/><polygon points="480,618 505,648 480,678 455,648" fill="#C9A84C" opacity="0.06"/><polygon points="720,618 745,648 720,678 695,648" fill="#C9A84C" opacity="0.06"/><polygon points="960,618 985,648 960,678 935,648" fill="#C9A84C" opacity="0.06"/><polygon points="1200,618 1225,648 1200,678 1175,648" fill="#C9A84C" opacity="0.06"/>
+  
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="n_neighborhood-05" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b3a2a"/>
+      <stop offset="100%" stop-color="#2a5a3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#n_neighborhood-05)"/>
+  
+      <polygon points="120,560 120,320 210,240 300,320 300,560" fill="#C9A84C" opacity="0.06"/>
+      <polygon points="300,560 300,280 390,200 480,280 480,560" fill="#C9A84C" opacity="0.05"/>
+      <rect x="180" y="400" width="36" height="80" fill="#C9A84C" opacity="0.12" rx="1"/>
+      <rect x="360" y="360" width="48" height="96" fill="#C9A84C" opacity="0.1" rx="1"/>
+      <line x1="60" y1="560" x2="540" y2="560" stroke="#C9A84C" opacity="0.08" stroke-width="1"/>
+    
+</svg>

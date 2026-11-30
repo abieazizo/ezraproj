@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="pg0" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1628"/>
+      <stop offset="100%" stop-color="#1a3a5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#pg0)"/>
+  
+    <rect x="420" y="120" width="144" height="600" fill="#C9A84C" opacity="0.08" rx="2"/>
+    <rect x="636" y="200" width="168.00000000000003" height="520" fill="#C9A84C" opacity="0.06" rx="2"/>
+    <rect x="444" y="160" width="36" height="32" fill="#C9A84C" opacity="0.15" rx="1"/><rect x="444" y="224.00000000000003" width="36" height="32" fill="#C9A84C" opacity="0.15" rx="1"/><rect x="444" y="288" width="36" height="32" fill="#C9A84C" opacity="0.15" rx="1"/><rect x="444" y="352" width="36" height="32" fill="#C9A84C" opacity="0.15" rx="1"/><rect x="444" y="416" width="36" height="32" fill="#C9A84C" opacity="0.15" rx="1"/><rect x="444" y="480.00000000000006" width="36" height="32" fill="#C9A84C" opacity="0.15" rx="1"/><rect x="444" y="544" width="36" height="32" fill="#C9A84C" opacity="0.15" rx="1"/><rect x="444" y="608" width="36" height="32" fill="#C9A84C" opacity="0.15" rx="1"/>
+    <rect x="672.0000000000001" y="240" width="48" height="32" fill="#C9A84C" opacity="0.12" rx="1"/><rect x="672.0000000000001" y="304" width="48" height="32" fill="#C9A84C" opacity="0.12" rx="1"/><rect x="672.0000000000001" y="368" width="48" height="32" fill="#C9A84C" opacity="0.12" rx="1"/><rect x="672.0000000000001" y="432" width="48" height="32" fill="#C9A84C" opacity="0.12" rx="1"/><rect x="672.0000000000001" y="496" width="48" height="32" fill="#C9A84C" opacity="0.12" rx="1"/><rect x="672.0000000000001" y="560" width="48" height="32" fill="#C9A84C" opacity="0.12" rx="1"/>
+    <rect x="864" y="320" width="120" height="400" fill="#C9A84C" opacity="0.05" rx="2"/>
+  
+</svg>

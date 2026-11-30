@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="600" viewBox="0 0 1920 600">
+  <defs>
+    <linearGradient id="h_hero-rent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1628"/>
+      <stop offset="50%" stop-color="#152A52"/>
+      <stop offset="100%" stop-color="#1a3a5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="600" fill="url(#h_hero-rent)"/>
+  
+      <rect x="1152" y="300" width="76.8" height="180" fill="#89CFF0" opacity="0.06" rx="1"/><rect x="1267.1999999999998" y="252" width="76.8" height="228" fill="#89CFF0" opacity="0.06" rx="1"/><rect x="1382.3999999999999" y="203.99999999999997" width="76.8" height="276" fill="#89CFF0" opacity="0.06" rx="1"/><rect x="1497.6000000000001" y="156" width="76.8" height="324" fill="#89CFF0" opacity="0.06" rx="1"/><rect x="1612.8" y="108" width="76.8" height="372" fill="#89CFF0" opacity="0.06" rx="1"/>
+      <line x1="1113.6" y1="480" x2="1766.4" y2="480" stroke="#89CFF0" opacity="0.05" stroke-width="1"/>
+    
+</svg>

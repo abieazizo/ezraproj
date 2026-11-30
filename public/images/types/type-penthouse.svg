@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="t_type-penthouse" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#2a2a4e"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#t_type-penthouse)"/>
+  
+      <rect x="120" y="50" width="160" height="350" fill="none" stroke="#C9A84C" opacity="0.08" stroke-width="2" rx="2"/>
+      <rect x="120" y="50" width="160" height="60" fill="#C9A84C" opacity="0.08" rx="2"/>
+      <line x1="120" y1="110" x2="280" y2="110" stroke="#C9A84C" opacity="0.1" stroke-width="1.5"/>
+      <rect x="140" y="140" width="40" height="50" fill="#C9A84C" opacity="0.1" rx="1"/><rect x="204" y="140" width="40" height="50" fill="#C9A84C" opacity="0.1" rx="1"/><rect x="140" y="220.00000000000003" width="40" height="50" fill="#C9A84C" opacity="0.1" rx="1"/><rect x="204" y="220.00000000000003" width="40" height="50" fill="#C9A84C" opacity="0.1" rx="1"/><rect x="140" y="300.00000000000006" width="40" height="50" fill="#C9A84C" opacity="0.1" rx="1"/><rect x="204" y="300.00000000000006" width="40" height="50" fill="#C9A84C" opacity="0.1" rx="1"/>
+    
+</svg>

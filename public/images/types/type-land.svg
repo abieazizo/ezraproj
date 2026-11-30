@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="t_type-land" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a2a1a"/>
+      <stop offset="100%" stop-color="#4a4a2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#t_type-land)"/>
+  
+      <line x1="60" y1="300" x2="340" y2="300" stroke="#C9A84C" opacity="0.1" stroke-width="1.5"/>
+      <path d="M60,300 Q120,275 200,290 Q280,300 340,280" fill="none" stroke="#C9A84C" opacity="0.08" stroke-width="1.5"/>
+      <rect x="120" y="150" width="8" height="150" fill="#C9A84C" opacity="0.12"/>
+      <polygon points="124,150 124,200 168,175" fill="#C9A84C" opacity="0.1"/>
+      <rect x="240" y="175" width="8" height="125" fill="#C9A84C" opacity="0.1"/>
+      <polygon points="244,175 244,225 288,200" fill="#C9A84C" opacity="0.08"/>
+    
+</svg>
