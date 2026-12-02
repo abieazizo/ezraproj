@@ -321,8 +321,8 @@ function ListingsContent() {
 
   return (
     <div className="min-h-screen bg-brand-cream/50">
-      {/* Sticky Header */}
-      <div className="sticky top-0 z-30 bg-brand-navy">
+      {/* Page Header */}
+      <div className="bg-brand-navy pt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-1.5 text-sm text-brand-slate-400 mb-4">
