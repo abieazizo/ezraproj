@@ -56,6 +56,30 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
+function extractHeadings(html: string): { id: string; text: string }[] {
+  const regex = /<h2[^>]*>(.*?)<\/h2>/gi;
+  const headings: { id: string; text: string }[] = [];
+  let match;
+  while ((match = regex.exec(html)) !== null) {
+    const text = match[1].replace(/<[^>]+>/g, "");
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    headings.push({ id, text });
+  }
+  return headings;
+}
+
+function injectHeadingIds(html: string, headings: { id: string; text: string }[]): string {
+  let result = html;
+  for (const h of headings) {
+    const escaped = h.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    result = result.replace(
+      new RegExp(`<h2([^>]*)>(\\s*${escaped}\\s*)</h2>`, "i"),
+      `<h2$1 id="${h.id}">$2</h2>`
+    );
+  }
+  return result;
+}
+
 export default function BlogPostPage({ params }: PageProps) {
   const post = getPostBySlug(params.slug);
 
@@ -70,6 +94,9 @@ export default function BlogPostPage({ params }: PageProps) {
   const latestListings = listings.slice(0, 3);
 
   const shareUrl = `https://shefa.ae/blog/${post.slug}`;
+
+  const headings = extractHeadings(post.content);
+  const contentWithIds = injectHeadingIds(post.content, headings);
 
   return (
     <>
@@ -152,7 +179,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   prose-blockquote:border-l-brand-gold prose-blockquote:bg-brand-cream prose-blockquote:rounded-r-xl prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:not-italic
                   prose-blockquote:text-brand-navy prose-blockquote:font-display
                 "
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: contentWithIds }}
               />
 
               {/* Tags */}
@@ -287,6 +314,29 @@ export default function BlogPostPage({ params }: PageProps) {
                     Get in Touch
                   </Link>
                 </div>
+
+                {/* Table of Contents */}
+                {headings.length > 0 && (
+                  <div className="bg-white rounded-xl p-6 shadow-card">
+                    <h3 className="font-display text-lg font-bold text-brand-navy mb-4">
+                      In This Article
+                    </h3>
+                    <nav className="space-y-2">
+                      {headings.map((h, i) => (
+                        <a
+                          key={h.id}
+                          href={`#${h.id}`}
+                          className="flex items-start gap-2 text-sm text-brand-slate hover:text-brand-gold transition-colors group"
+                        >
+                          <span className="text-brand-gold/60 font-mono text-xs mt-0.5 flex-shrink-0 group-hover:text-brand-gold">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="line-clamp-2">{h.text}</span>
+                        </a>
+                      ))}
+                    </nav>
+                  </div>
+                )}
 
                 {/* Latest Listings */}
                 <div>

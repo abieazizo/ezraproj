@@ -9,16 +9,20 @@ import type { DealType } from "@/types";
 
 type FilterTab = "all" | DealType;
 
-const tabs: { label: string; value: FilterTab }[] = [
+type FeaturedFilter = FilterTab | "featured";
+
+const tabs: { label: string; value: FeaturedFilter }[] = [
   { label: "All", value: "all" },
   { label: "For Sale", value: "sale" },
   { label: "For Rent", value: "rent" },
+  { label: "Featured", value: "featured" },
 ];
 
 export default function FeaturedProperties() {
-  const [activeTab, setActiveTab] = useState<FilterTab>("all");
+  const [activeTab, setActiveTab] = useState<FeaturedFilter>("all");
 
   const featured = useMemo(() => {
+    if (activeTab === "featured") return listings.filter((p) => p.featured);
     const base = listings.filter((p) => p.featured);
     if (activeTab === "all") return base;
     return base.filter((p) => p.dealType === activeTab);

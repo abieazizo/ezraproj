@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { Star } from "lucide-react";
+import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
 import { testimonials } from "@/data/testimonials";
 import { cn } from "@/lib/utils";
@@ -56,10 +56,29 @@ export default function TestimonialsSection() {
 
         {/* Carousel */}
         <div
-          className="mt-12 overflow-hidden"
+          className="mt-12 overflow-hidden relative group/carousel"
           onMouseEnter={() => setIsAutoPlaying(false)}
           onMouseLeave={() => setIsAutoPlaying(true)}
         >
+          {/* Arrow buttons */}
+          {currentIndex > 0 && (
+            <button
+              onClick={() => goTo(currentIndex - 1)}
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-card flex items-center justify-center text-brand-navy hover:text-brand-gold hover:shadow-card-lg transition-all duration-200 opacity-0 group-hover/carousel:opacity-100 -translate-x-1 group-hover/carousel:translate-x-0"
+              aria-label="Previous testimonial"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+          )}
+          {currentIndex < maxIndex && (
+            <button
+              onClick={() => goTo(currentIndex + 1)}
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-card flex items-center justify-center text-brand-navy hover:text-brand-gold hover:shadow-card-lg transition-all duration-200 opacity-0 group-hover/carousel:opacity-100 translate-x-1 group-hover/carousel:translate-x-0"
+              aria-label="Next testimonial"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          )}
           <div
             className="flex transition-transform duration-500 ease-in-out"
             style={{

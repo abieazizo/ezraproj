@@ -9,10 +9,16 @@ import {
   Zap,
   TrendingUp,
   Heart,
+  Star,
 } from "lucide-react";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
+import { testimonials } from "@/data/testimonials";
 import ValuationForm from "./ValuationForm";
 import SellFAQ from "./SellFAQ";
+
+const sellerTestimonials = testimonials.filter(
+  (t) => t.role === "Seller" || t.role === "Homeowner"
+).slice(0, 2);
 
 export const metadata: Metadata = {
   title: "Sell Your Property",
@@ -201,8 +207,70 @@ export default function SellPage() {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* Seller Testimonials */}
       <section className="py-20 bg-brand-cream">
+        <div className="max-w-5xl mx-auto px-4">
+          <SectionHeader
+            eyebrow="Success Stories"
+            title="What Sellers Say"
+            subtitle="Real results from real clients who trusted Shefa to sell their property."
+          />
+
+          <div className="mt-10 space-y-6">
+            {sellerTestimonials.map((t) => (
+              <div
+                key={t.id}
+                className="flex flex-col md:flex-row gap-6 bg-white rounded-xl p-6 md:p-8 shadow-card"
+              >
+                <div className="flex items-start gap-4 md:w-1/4 flex-shrink-0">
+                  <Image
+                    src={t.photo}
+                    alt={t.name}
+                    width={64}
+                    height={64}
+                    className="rounded-full object-cover w-16 h-16"
+                  />
+                  <div className="md:hidden">
+                    <p className="font-semibold text-brand-navy text-sm">
+                      {t.name}
+                    </p>
+                    <p className="text-xs text-brand-slate">{t.role}</p>
+                  </div>
+                </div>
+
+                <div className="flex-1">
+                  <div className="flex gap-0.5 mb-3">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="w-4 h-4 fill-brand-gold text-brand-gold"
+                      />
+                    ))}
+                  </div>
+                  <blockquote className="font-display italic text-brand-navy leading-relaxed mb-4">
+                    &ldquo;{t.content}&rdquo;
+                  </blockquote>
+                  <div className="flex items-center gap-4">
+                    <div className="hidden md:block">
+                      <p className="font-semibold text-brand-navy text-sm">
+                        {t.name}
+                      </p>
+                      <p className="text-xs text-brand-slate">{t.role}</p>
+                    </div>
+                    <span className="text-xs text-brand-slate">·</span>
+                    <span className="text-xs text-brand-slate">
+                      {t.propertyType} in {t.location}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4">
           <SectionHeader
             eyebrow="Common Questions"
