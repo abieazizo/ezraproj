@@ -9,6 +9,7 @@ import {
   Zap,
   TrendingUp,
   Heart,
+  Star,
 } from "lucide-react";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
 import ValuationForm from "./ValuationForm";
@@ -201,8 +202,88 @@ export default function SellPage() {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* Seller Testimonials */}
       <section className="py-20 bg-brand-cream">
+        <div className="max-w-5xl mx-auto px-4">
+          <SectionHeader
+            eyebrow="Success Stories"
+            title="What Sellers Say About Us"
+            subtitle="Hear from homeowners who trusted Shefa with their most valuable asset."
+          />
+
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8">
+            {[
+              {
+                name: "Ahmad Al-Rashid",
+                photo: "https://randomuser.me/api/portraits/men/45.jpg",
+                role: "Seller",
+                propertyType: "4BR Villa",
+                location: "Palm Jumeirah",
+                date: "October 2024",
+                content:
+                  "Shefa sold our family villa in just 22 days — above asking price. Their marketing strategy brought in multiple qualified offers within the first week, and the negotiation was masterful. We cleared AED 800,000 more than we expected. The entire process, from valuation to DLD transfer, was handled professionally and transparently.",
+              },
+              {
+                name: "Elena Petrova",
+                photo: "https://randomuser.me/api/portraits/women/68.jpg",
+                role: "Seller",
+                propertyType: "2BR Apartment",
+                location: "Downtown Dubai",
+                date: "August 2024",
+                content:
+                  "As a first-time seller and an expat, I was overwhelmed by the process. Sarah at Shefa walked me through every step — NOC, mortgage discharge, buyer coordination — all while keeping me updated daily. The professional photography and virtual tour they arranged attracted serious buyers from day one. Sold within a month at full asking price.",
+              },
+            ].map((testimonial) => (
+              <div
+                key={testimonial.name}
+                className="relative bg-white shadow-card rounded-xl p-8"
+              >
+                <span className="absolute top-4 left-6 font-display text-7xl text-brand-gold/15 leading-none select-none">
+                  &ldquo;
+                </span>
+
+                <div className="flex gap-1 mb-4">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className="w-4 h-4 fill-brand-gold text-brand-gold"
+                    />
+                  ))}
+                </div>
+
+                <p className="font-display italic text-brand-navy leading-relaxed mb-6">
+                  {testimonial.content}
+                </p>
+
+                <div className="flex items-center gap-3 pt-4 border-t border-gray-100">
+                  <Image
+                    src={testimonial.photo}
+                    alt={testimonial.name}
+                    width={48}
+                    height={48}
+                    className="rounded-full object-cover w-12 h-12"
+                  />
+                  <div>
+                    <p className="text-sm font-semibold text-brand-navy">
+                      {testimonial.name}
+                    </p>
+                    <p className="text-xs text-brand-slate">
+                      {testimonial.role} · {testimonial.propertyType} ·{" "}
+                      {testimonial.location}
+                    </p>
+                    <p className="text-xs text-brand-slate-400">
+                      {testimonial.date}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4">
           <SectionHeader
             eyebrow="Common Questions"

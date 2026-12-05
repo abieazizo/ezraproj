@@ -2,11 +2,36 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Calendar, Tag, Share2, ExternalLink, Link2 } from "lucide-react";
+import { ArrowLeft, Clock, Calendar, Tag, Share2, ExternalLink, Link2, List } from "lucide-react";
 import { blogPosts } from "@/data/blog";
 import { listings } from "@/data/listings";
 import PropertyCard from "@/components/ui-custom/PropertyCard";
 import { format } from "date-fns";
+
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+function extractHeadings(html: string): { id: string; text: string }[] {
+  const headings: { id: string; text: string }[] = [];
+  const regex = /<h2>([^<]*)<\/h2>/g;
+  let match;
+  while ((match = regex.exec(html)) !== null) {
+    const text = match[1].trim();
+    headings.push({ id: slugifyHeading(text), text });
+  }
+  return headings;
+}
+
+function injectHeadingIds(html: string): string {
+  return html.replace(/<h2>([^<]*)<\/h2>/g, (_match, text: string) => {
+    const id = slugifyHeading(text.trim());
+    return `<h2 id="${id}">${text}</h2>`;
+  });
+}
 
 interface PageProps {
   params: { slug: string };
@@ -70,6 +95,9 @@ export default function BlogPostPage({ params }: PageProps) {
   const latestListings = listings.slice(0, 3);
 
   const shareUrl = `https://shefa.ae/blog/${post.slug}`;
+
+  const headings = extractHeadings(post.content);
+  const contentWithIds = injectHeadingIds(post.content);
 
   return (
     <>
@@ -152,7 +180,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   prose-blockquote:border-l-brand-gold prose-blockquote:bg-brand-cream prose-blockquote:rounded-r-xl prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:not-italic
                   prose-blockquote:text-brand-navy prose-blockquote:font-display
                 "
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: contentWithIds }}
               />
 
               {/* Tags */}
@@ -267,6 +295,31 @@ export default function BlogPostPage({ params }: PageProps) {
             {/* Sidebar (30%) */}
             <aside className="w-full lg:w-[30%]">
               <div className="lg:sticky lg:top-24 space-y-8">
+                {/* Table of Contents */}
+                {headings.length > 0 && (
+                  <div className="bg-white rounded-xl p-6 shadow-card">
+                    <h3 className="flex items-center gap-2 font-display text-lg font-bold text-brand-navy mb-4">
+                      <List className="w-5 h-5 text-brand-gold" />
+                      In This Article
+                    </h3>
+                    <nav>
+                      <ul className="space-y-2">
+                        {headings.map((heading) => (
+                          <li key={heading.id}>
+                            <a
+                              href={`#${heading.id}`}
+                              className="flex items-start gap-2.5 text-sm text-brand-slate hover:text-brand-gold transition-colors group py-1"
+                            >
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-gold/40 group-hover:bg-brand-gold flex-shrink-0 transition-colors" />
+                              <span className="leading-snug">{heading.text}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </nav>
+                  </div>
+                )}
+
                 {/* Author Card */}
                 <div className="bg-brand-cream rounded-xl p-6 text-center">
                   <Image
