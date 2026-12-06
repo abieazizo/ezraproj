@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { MapPin, Building, ChevronDown, Search } from "lucide-react";
+import FallbackImage from "@/components/ui-custom/FallbackImage";
 import { cn } from "@/lib/utils";
 
 const propertyTypes = [
@@ -46,7 +46,7 @@ export default function HeroSection() {
     const params = new URLSearchParams();
     if (location.trim()) params.set("city", location.trim());
     if (type !== "All Types") params.set("type", type.toLowerCase());
-    params.set("dealType", dealType);
+    params.set("deal", dealType);
     router.push(`/listings?${params.toString()}`);
   };
 
@@ -55,13 +55,15 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative h-svh w-full overflow-hidden">
+    <section className="relative h-svh w-full overflow-hidden bg-brand-navy">
       {/* Background Image */}
-      <Image
+      <FallbackImage
         src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&auto=format&q=80"
         alt="Luxury property exterior"
         fill
         priority
+        fallbackVariant="generic"
+        fallbackClassName="bg-brand-navy"
         className="object-cover"
         sizes="100vw"
       />

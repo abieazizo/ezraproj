@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import PropertyImage from "@/components/ui-custom/PropertyImage";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
 import { listings } from "@/data/listings";
 
@@ -64,7 +64,7 @@ export default function ExploreByType() {
                 href={`/listings?type=${typeToSlug[name]}`}
                 className="group relative w-44 h-56 flex-shrink-0 rounded-xl overflow-hidden"
               >
-                <Image
+                <PropertyImage
                   src={typeImages[name]}
                   alt={name}
                   fill

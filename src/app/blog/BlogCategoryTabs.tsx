@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import FallbackImage from "@/components/ui-custom/FallbackImage";
 import { Clock, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { BlogPost } from "@/types";
@@ -58,10 +58,11 @@ export default function BlogCategoryTabs({ posts }: BlogCategoryTabsProps) {
             >
               {/* Cover Image */}
               <div className="relative h-[200px] overflow-hidden">
-                <Image
+                <FallbackImage
                   src={post.coverImage}
                   alt={post.title}
                   fill
+                  fallbackVariant="property"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
@@ -81,11 +82,12 @@ export default function BlogCategoryTabs({ posts }: BlogCategoryTabsProps) {
 
                 <div className="flex items-center justify-between pt-2">
                   <div className="flex items-center gap-2">
-                    <Image
+                    <FallbackImage
                       src={post.author.photo}
                       alt={post.author.name}
                       width={28}
                       height={28}
+                      fallbackVariant="agent"
                       className="rounded-full object-cover"
                     />
                     <span className="text-xs text-brand-slate">

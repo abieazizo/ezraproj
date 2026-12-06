@@ -1,5 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
+import PropertyImage from "@/components/ui-custom/PropertyImage";
+import AgentPhoto from "@/components/ui-custom/AgentPhoto";
 import { Clock } from "lucide-react";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
 import { blogPosts } from "@/data/blog";
@@ -32,7 +33,7 @@ export default function LatestInsights() {
             >
               {/* Image */}
               <div className="relative h-48 overflow-hidden">
-                <Image
+                <PropertyImage
                   src={post.coverImage}
                   alt={post.title}
                   fill
@@ -66,7 +67,7 @@ export default function LatestInsights() {
                 {/* Author + Date */}
                 <div className="flex items-center justify-between pt-4 border-t border-gray-100">
                   <div className="flex items-center gap-2">
-                    <Image
+                    <AgentPhoto
                       src={post.author.photo}
                       alt={post.author.name}
                       width={28}

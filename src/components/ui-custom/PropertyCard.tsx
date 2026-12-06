@@ -2,8 +2,8 @@
 
 import { MouseEvent } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Heart, MapPin, Bed, Bath, Maximize, ArrowRight } from "lucide-react";
+import FallbackImage from "@/components/ui-custom/FallbackImage";
 import { cn } from "@/lib/utils";
 import { formatPrice, formatArea, formatBeds } from "@/lib/utils";
 import { useWishlist } from "@/hooks/useWishlist";
@@ -65,10 +65,11 @@ export default function PropertyCard({
     >
       {/* Image area */}
       <div className={cn("relative overflow-hidden", imageHeight)}>
-        <Image
+        <FallbackImage
           src={property.coverImage}
           alt={property.title}
           fill
+          fallbackVariant="property"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
@@ -200,10 +201,11 @@ function HorizontalCard({
     >
       {/* Image - 40% width, 200px height */}
       <div className="relative w-[40%] min-h-[200px] flex-shrink-0 overflow-hidden">
-        <Image
+        <FallbackImage
           src={property.coverImage}
           alt={property.title}
           fill
+          fallbackVariant="property"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 40vw"
         />
@@ -284,11 +286,12 @@ function HorizontalCard({
 
           {showAgent && (
             <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-100">
-              <Image
+              <FallbackImage
                 src={property.agent.photo}
                 alt={property.agent.name}
                 width={24}
                 height={24}
+                fallbackVariant="agent"
                 className="rounded-full object-cover"
               />
               <span className="text-xs text-brand-slate">
@@ -327,10 +330,11 @@ function CompactCard({
     >
       {/* Image 100px square */}
       <div className="relative w-[100px] h-full flex-shrink-0 overflow-hidden">
-        <Image
+        <FallbackImage
           src={property.coverImage}
           alt={property.title}
           fill
+          fallbackVariant="property"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="100px"
         />

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
 import { Star } from "lucide-react";
+import FallbackImage from "@/components/ui-custom/FallbackImage";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
 import { testimonials } from "@/data/testimonials";
 import { cn } from "@/lib/utils";
@@ -100,11 +100,12 @@ export default function TestimonialsSection() {
 
                   {/* Author */}
                   <div className="flex items-center gap-3 relative z-10">
-                    <Image
+                    <FallbackImage
                       src={testimonial.photo}
                       alt={testimonial.name}
                       width={48}
                       height={48}
+                      fallbackVariant="agent"
                       className="rounded-full object-cover"
                     />
                     <div>

@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
+import FallbackImage from "@/components/ui-custom/FallbackImage";
 import {
   MapPin,
   Bed,
@@ -432,11 +432,12 @@ export default function PropertyDetailPage({ params }: PageProps) {
                 {/* Agent Card */}
                 <div className="bg-white rounded-xl shadow-card p-6 space-y-4">
                   <div className="flex items-start gap-4">
-                    <Image
+                    <FallbackImage
                       src={property.agent.photo}
                       alt={property.agent.name}
                       width={64}
                       height={64}
+                      fallbackVariant="agent"
                       className="rounded-full object-cover w-16 h-16"
                     />
                     <div className="flex-1 min-w-0">

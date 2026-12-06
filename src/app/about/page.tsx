@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import AgentPhoto from "@/components/ui-custom/AgentPhoto";
+import PropertyImage from "@/components/ui-custom/PropertyImage";
 import {
   Shield,
   Lightbulb,
@@ -72,8 +73,8 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative h-[50vh] min-h-[380px] flex items-center justify-center">
-        <Image
+      <section className="relative h-[50vh] min-h-[380px] flex items-center justify-center bg-brand-navy">
+        <PropertyImage
           src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1600&auto=format&q=80"
           alt="Shefa Real Estate team in office"
           fill
@@ -98,7 +99,7 @@ export default function AboutPage() {
             {/* Left Image */}
             <div className="w-full md:w-1/2">
               <div className="relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden">
-                <Image
+                <PropertyImage
                   src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&auto=format&q=80"
                   alt="Shefa Real Estate office"
                   fill
@@ -214,7 +215,7 @@ export default function AboutPage() {
               >
                 {/* Photo */}
                 <div className="relative h-[280px]">
-                  <Image
+                  <AgentPhoto
                     src={agent.photo}
                     alt={agent.name}
                     fill

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import FallbackImage from "@/components/ui-custom/FallbackImage";
 import { Clock, HeartHandshake, Wrench } from "lucide-react";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
 import { listings } from "@/data/listings";
@@ -50,10 +50,11 @@ export default function RentPage() {
     <>
       {/* Hero */}
       <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center">
-        <Image
+        <FallbackImage
           src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1600&auto=format&q=80"
           alt="Modern apartment interior in Dubai"
           fill
+          fallbackVariant="property"
           className="object-cover"
           priority
         />
@@ -92,10 +93,11 @@ export default function RentPage() {
                 >
                   <div className="w-full md:w-1/2">
                     <div className="relative h-[320px] md:h-[400px] rounded-2xl overflow-hidden">
-                      <Image
+                      <FallbackImage
                         src={promise.image}
                         alt={promise.title}
                         fill
+                        fallbackVariant="property"
                         className="object-cover"
                       />
                     </div>

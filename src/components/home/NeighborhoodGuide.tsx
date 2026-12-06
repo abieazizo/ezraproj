@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import PropertyImage from "@/components/ui-custom/PropertyImage";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
 import { listings } from "@/data/listings";
 
@@ -71,7 +71,7 @@ export default function NeighborhoodGuide() {
                 href={`/listings?city=${encodeURIComponent(hood.city)}`}
                 className="group relative w-72 h-96 flex-shrink-0 rounded-xl overflow-hidden border-2 border-transparent hover:border-brand-gold transition-all duration-300"
               >
-                <Image
+                <PropertyImage
                   src={hood.image}
                   alt={hood.name}
                   fill

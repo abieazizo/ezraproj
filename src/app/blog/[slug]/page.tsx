@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import FallbackImage from "@/components/ui-custom/FallbackImage";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, Calendar, Tag, Share2, ExternalLink, Link2 } from "lucide-react";
 import { blogPosts } from "@/data/blog";
@@ -75,10 +75,11 @@ export default function BlogPostPage({ params }: PageProps) {
     <>
       {/* Hero Header */}
       <section className="relative h-[40vh] min-h-[300px]">
-        <Image
+        <FallbackImage
           src={post.coverImage}
           alt={post.title}
           fill
+          fallbackVariant="generic"
           className="object-cover"
           priority
         />
@@ -111,11 +112,12 @@ export default function BlogPostPage({ params }: PageProps) {
               {/* Meta Row */}
               <div className="flex flex-wrap items-center gap-4 mb-8 pb-6 border-b border-gray-100">
                 <div className="flex items-center gap-2">
-                  <Image
+                  <FallbackImage
                     src={post.author.photo}
                     alt={post.author.name}
                     width={40}
                     height={40}
+                    fallbackVariant="agent"
                     className="rounded-full object-cover"
                   />
                   <div>
@@ -204,11 +206,12 @@ export default function BlogPostPage({ params }: PageProps) {
 
               {/* Author Bio */}
               <div className="mt-10 bg-brand-cream rounded-xl p-6 flex flex-col sm:flex-row gap-4 items-start">
-                <Image
+                <FallbackImage
                   src={post.author.photo}
                   alt={post.author.name}
                   width={64}
                   height={64}
+                  fallbackVariant="agent"
                   className="rounded-full object-cover flex-shrink-0"
                 />
                 <div>
@@ -242,10 +245,11 @@ export default function BlogPostPage({ params }: PageProps) {
                         className="group flex gap-4 bg-brand-cream rounded-xl p-4 hover:shadow-card transition-all duration-300"
                       >
                         <div className="relative w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
-                          <Image
+                          <FallbackImage
                             src={rp.coverImage}
                             alt={rp.title}
                             fill
+                            fallbackVariant="generic"
                             className="object-cover"
                           />
                         </div>
@@ -269,11 +273,12 @@ export default function BlogPostPage({ params }: PageProps) {
               <div className="lg:sticky lg:top-24 space-y-8">
                 {/* Author Card */}
                 <div className="bg-brand-cream rounded-xl p-6 text-center">
-                  <Image
+                  <FallbackImage
                     src={post.author.photo}
                     alt={post.author.name}
                     width={80}
                     height={80}
+                    fallbackVariant="agent"
                     className="rounded-full object-cover mx-auto mb-3"
                   />
                   <p className="font-display text-lg font-bold text-brand-navy">

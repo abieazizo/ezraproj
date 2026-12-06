@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import FallbackImage from "@/components/ui-custom/FallbackImage";
 import { useForm } from "react-hook-form";
 import {
   MapPin,
@@ -385,11 +385,12 @@ export default function ContactPage() {
                 key={agent.id}
                 className="bg-white rounded-xl p-5 shadow-card flex items-center gap-4"
               >
-                <Image
+                <FallbackImage
                   src={agent.photo}
                   alt={agent.name}
                   width={64}
                   height={64}
+                  fallbackVariant="agent"
                   className="rounded-full object-cover flex-shrink-0"
                 />
                 <div className="flex-1 min-w-0">
