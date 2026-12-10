@@ -2,21 +2,21 @@ import type { Property } from "@/types";
 import { agents } from "./agents";
 
 const IMG = {
-  villa1: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&auto=format&q=80",
-  villa2: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&auto=format&q=80",
-  modern: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&auto=format&q=80",
-  luxury: "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1200&auto=format&q=80",
-  pool: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&auto=format&q=80",
-  apt1: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&auto=format&q=80",
-  kitchen: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&auto=format&q=80",
-  exterior: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1200&auto=format&q=80",
-  tower: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&auto=format&q=80",
-  living: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&auto=format&q=80",
-  marina: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1200&auto=format&q=80",
-  bedroom: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&auto=format&q=80",
-  bath: "https://images.unsplash.com/photo-1617104551722-3b2d51729932?w=1200&auto=format&q=80",
-  office: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&auto=format&q=80",
-  land: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&auto=format&q=80",
+  villa1: "/images/properties/villa1.png",
+  villa2: "/images/properties/villa2.png",
+  modern: "/images/properties/modern.png",
+  luxury: "/images/properties/luxury.png",
+  pool: "/images/properties/pool.png",
+  apt1: "/images/properties/apt1.png",
+  kitchen: "/images/properties/kitchen.png",
+  exterior: "/images/properties/exterior.png",
+  tower: "/images/properties/tower.png",
+  living: "/images/properties/living.png",
+  marina: "/images/properties/marina.png",
+  bedroom: "/images/properties/bedroom.png",
+  bath: "/images/properties/bath.png",
+  office: "/images/properties/office.png",
+  land: "/images/properties/land.png",
 };
 
 export const listings: Property[] = [
