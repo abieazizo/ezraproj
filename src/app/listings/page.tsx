@@ -1,14 +1,17 @@
 "use client";
 
-import { Suspense, useState, useMemo, useCallback } from "react";
+import { Suspense, useState, useMemo, useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import {
   SlidersHorizontal,
   X,
   LayoutGrid,
   List,
+  Grid2x2,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Home,
   ChevronRight as ChevronBreadcrumb,
   Search,
@@ -20,13 +23,13 @@ import type { PropertyType, DealType, FilterState } from "@/types";
 
 const ITEMS_PER_PAGE = 12;
 
-const PROPERTY_TYPES: { value: PropertyType; label: string }[] = [
-  { value: "apartment", label: "Apartment" },
-  { value: "villa", label: "Villa" },
-  { value: "penthouse", label: "Penthouse" },
-  { value: "townhouse", label: "Townhouse" },
-  { value: "office", label: "Office" },
-  { value: "land", label: "Land" },
+const PROPERTY_TYPES: { value: PropertyType; label: string; icon: string }[] = [
+  { value: "apartment", label: "Apartment", icon: "🏢" },
+  { value: "villa", label: "Villa", icon: "🏰" },
+  { value: "penthouse", label: "Penthouse", icon: "🌆" },
+  { value: "townhouse", label: "Townhouse", icon: "🏘️" },
+  { value: "office", label: "Office", icon: "💼" },
+  { value: "land", label: "Land", icon: "🌍" },
 ];
 
 const BEDROOM_OPTIONS = [
@@ -52,6 +55,45 @@ const SORT_OPTIONS: { label: string; value: FilterState["sortBy"] }[] = [
   { label: "Most Popular", value: "popular" },
 ];
 
+const FURNISHING_OPTIONS = [
+  { label: "Unfurnished", value: "unfurnished" },
+  { label: "Semi-Furnished", value: "semi-furnished" },
+  { label: "Fully Furnished", value: "fully-furnished" },
+];
+
+const AMENITY_OPTIONS = [
+  "Pool",
+  "Gym",
+  "Sea View",
+  "Parking",
+  "24/7 Security",
+  "Private Garden",
+];
+
+function AccordionItem({
+  value,
+  title,
+  children,
+}: {
+  value: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <AccordionPrimitive.Item value={value} className="border-b border-gray-100 last:border-b-0">
+      <AccordionPrimitive.Header>
+        <AccordionPrimitive.Trigger className="flex w-full items-center justify-between py-3 text-sm font-semibold text-brand-navy uppercase tracking-wider hover:text-brand-gold transition-colors group">
+          {title}
+          <ChevronDown className="w-4 h-4 text-brand-slate transition-transform duration-200 group-data-[state=open]:rotate-180" />
+        </AccordionPrimitive.Trigger>
+      </AccordionPrimitive.Header>
+      <AccordionPrimitive.Content className="overflow-hidden data-[state=open]:animate-accordion-open data-[state=closed]:animate-accordion-close">
+        <div className="pb-4">{children}</div>
+      </AccordionPrimitive.Content>
+    </AccordionPrimitive.Item>
+  );
+}
+
 function ListingsContent() {
   const {
     filters,
@@ -63,9 +105,10 @@ function ListingsContent() {
     hasActiveFilters,
   } = useFilters();
 
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [viewMode, setViewMode] = useState<"grid" | "grid-2col" | "list">("grid");
   const [currentPage, setCurrentPage] = useState(1);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   // Pagination
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE);
@@ -73,6 +116,13 @@ function ListingsContent() {
     const start = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredProperties.slice(start, start + ITEMS_PER_PAGE);
   }, [filteredProperties, currentPage]);
+
+  // Scroll to top of results on page change
+  useEffect(() => {
+    if (currentPage > 1 && resultsRef.current) {
+      resultsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [currentPage]);
 
   // Reset page when filters change
   const handleFilterChange = useCallback(
@@ -115,6 +165,28 @@ function ListingsContent() {
     [handleFilterChange]
   );
 
+  const handleFurnishedToggle = useCallback(
+    (value: string) => {
+      const current = filters.furnished;
+      const next = current.includes(value)
+        ? current.filter((f) => f !== value)
+        : [...current, value];
+      handleFilterChange("furnished", next);
+    },
+    [filters.furnished, handleFilterChange]
+  );
+
+  const handleAmenityToggle = useCallback(
+    (amenity: string) => {
+      const current = filters.amenities;
+      const next = current.includes(amenity)
+        ? current.filter((a) => a !== amenity)
+        : [...current, amenity];
+      handleFilterChange("amenities", next);
+    },
+    [filters.amenities, handleFilterChange]
+  );
+
   // Page numbers to show
   const pageNumbers = useMemo(() => {
     const pages: number[] = [];
@@ -129,9 +201,9 @@ function ListingsContent() {
   }, [currentPage, totalPages]);
 
   const filterSidebar = (
-    <div className="space-y-6">
+    <div className="space-y-2">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between pb-2">
         <div className="flex items-center gap-2">
           <h2 className="font-display text-lg font-bold text-brand-navy">
             Filters
@@ -152,150 +224,8 @@ function ListingsContent() {
         )}
       </div>
 
-      {/* Deal Type */}
-      <div className="space-y-3">
-        <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
-          Deal Type
-        </h3>
-        <div className="flex rounded-lg overflow-hidden border border-gray-200">
-          {(["all", "sale", "rent"] as const).map((deal) => (
-            <button
-              key={deal}
-              onClick={() => handleDealTypeChange(deal)}
-              className={cn(
-                "flex-1 py-2.5 text-sm font-semibold transition-all duration-200",
-                filters.dealType === deal
-                  ? "bg-brand-navy text-white"
-                  : "bg-white text-brand-navy hover:bg-brand-cream"
-              )}
-            >
-              {deal === "all"
-                ? "All"
-                : deal === "sale"
-                  ? "For Sale"
-                  : "For Rent"}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Property Type */}
-      <div className="space-y-3">
-        <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
-          Property Type
-        </h3>
-        <div className="space-y-2">
-          {PROPERTY_TYPES.map(({ value, label }) => (
-            <label
-              key={value}
-              className="flex items-center gap-3 cursor-pointer group"
-            >
-              <input
-                type="checkbox"
-                checked={filters.type.includes(value)}
-                onChange={() => handleTypeToggle(value)}
-                className="w-4 h-4 rounded border-gray-300 text-brand-gold focus:ring-brand-gold accent-brand-gold"
-              />
-              <span className="flex-1 text-sm text-brand-navy group-hover:text-brand-gold transition-colors">
-                {label}
-              </span>
-              <span className="text-xs text-brand-slate">
-                {typeCountMap[value] || 0}
-              </span>
-            </label>
-          ))}
-        </div>
-      </div>
-
-      {/* Price Range */}
-      <div className="space-y-3">
-        <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
-          Price Range (AED)
-        </h3>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="relative">
-            <input
-              type="number"
-              placeholder="Min"
-              value={filters.minPrice || ""}
-              onChange={(e) =>
-                handleFilterChange("minPrice", Number(e.target.value) || 0)
-              }
-              className="w-full pl-3 pr-2 py-2.5 border border-gray-200 rounded-lg text-sm text-brand-navy placeholder:text-brand-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-gold"
-            />
-          </div>
-          <div className="relative">
-            <input
-              type="number"
-              placeholder="Max"
-              value={filters.maxPrice || ""}
-              onChange={(e) =>
-                handleFilterChange("maxPrice", Number(e.target.value) || 0)
-              }
-              className="w-full pl-3 pr-2 py-2.5 border border-gray-200 rounded-lg text-sm text-brand-navy placeholder:text-brand-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-gold"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Bedrooms */}
-      <div className="space-y-3">
-        <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
-          Bedrooms
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          {BEDROOM_OPTIONS.map(({ label, value }) => (
-            <button
-              key={value}
-              onClick={() =>
-                handleFilterChange(
-                  "minBeds",
-                  filters.minBeds === value ? 0 : value
-                )
-              }
-              className={cn(
-                "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 border",
-                filters.minBeds === value
-                  ? "bg-brand-navy text-white border-brand-navy"
-                  : "bg-white text-brand-navy border-gray-200 hover:border-brand-gold hover:text-brand-gold"
-              )}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Bathrooms */}
-      <div className="space-y-3">
-        <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
-          Bathrooms
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          {BATHROOM_OPTIONS.map(({ label, value }) => (
-            <button
-              key={value}
-              onClick={() =>
-                handleFilterChange(
-                  "minBaths",
-                  filters.minBaths === value ? 0 : value
-                )
-              }
-              className={cn(
-                "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 border",
-                filters.minBaths === value
-                  ? "bg-brand-navy text-white border-brand-navy"
-                  : "bg-white text-brand-navy border-gray-200 hover:border-brand-gold hover:text-brand-gold"
-              )}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Sort By */}
-      <div className="space-y-3">
+      {/* Sort By — at top, outside accordion */}
+      <div className="space-y-2 pb-4 border-b border-gray-100">
         <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
           Sort By
         </h3>
@@ -316,6 +246,237 @@ function ListingsContent() {
           ))}
         </select>
       </div>
+
+      {/* Accordion filter sections */}
+      <AccordionPrimitive.Root
+        type="multiple"
+        defaultValue={["deal-type", "property-type", "price", "bedrooms", "bathrooms", "area", "furnishing", "amenities"]}
+        className="space-y-0"
+      >
+        {/* Deal Type */}
+        <AccordionItem value="deal-type" title="Deal Type">
+          <div className="flex rounded-lg overflow-hidden border border-gray-200">
+            {(["all", "sale", "rent"] as const).map((deal) => (
+              <button
+                key={deal}
+                onClick={() => handleDealTypeChange(deal)}
+                className={cn(
+                  "flex-1 py-2.5 text-sm font-semibold transition-all duration-200",
+                  filters.dealType === deal
+                    ? "bg-brand-navy text-white"
+                    : "bg-white text-brand-navy hover:bg-brand-cream"
+                )}
+              >
+                {deal === "all"
+                  ? "All"
+                  : deal === "sale"
+                    ? "For Sale"
+                    : "For Rent"}
+              </button>
+            ))}
+          </div>
+        </AccordionItem>
+
+        {/* Property Type */}
+        <AccordionItem value="property-type" title="Property Type">
+          <div className="space-y-2">
+            {PROPERTY_TYPES.map(({ value, label, icon }) => (
+              <label
+                key={value}
+                className="flex items-center gap-3 cursor-pointer group"
+              >
+                <input
+                  type="checkbox"
+                  checked={filters.type.includes(value)}
+                  onChange={() => handleTypeToggle(value)}
+                  className="w-4 h-4 rounded border-gray-300 text-brand-gold focus:ring-brand-gold accent-brand-gold"
+                />
+                <span className="flex items-center gap-1.5 flex-1 text-sm text-brand-navy group-hover:text-brand-gold transition-colors">
+                  <span className="text-xs">{icon}</span>
+                  {label}
+                </span>
+                <span className="text-xs text-brand-slate">
+                  ({typeCountMap[value] || 0})
+                </span>
+              </label>
+            ))}
+          </div>
+        </AccordionItem>
+
+        {/* Price Range */}
+        <AccordionItem value="price" title="Price Range (AED)">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="relative">
+              <input
+                type="number"
+                placeholder="Min"
+                value={filters.minPrice || ""}
+                onChange={(e) =>
+                  handleFilterChange("minPrice", Number(e.target.value) || 0)
+                }
+                className="w-full pl-3 pr-2 py-2.5 border border-gray-200 rounded-lg text-sm text-brand-navy placeholder:text-brand-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-gold"
+              />
+            </div>
+            <div className="relative">
+              <input
+                type="number"
+                placeholder="Max"
+                value={filters.maxPrice || ""}
+                onChange={(e) =>
+                  handleFilterChange("maxPrice", Number(e.target.value) || 0)
+                }
+                className="w-full pl-3 pr-2 py-2.5 border border-gray-200 rounded-lg text-sm text-brand-navy placeholder:text-brand-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-gold"
+              />
+            </div>
+          </div>
+        </AccordionItem>
+
+        {/* Bedrooms */}
+        <AccordionItem value="bedrooms" title="Bedrooms">
+          <div className="flex flex-wrap gap-2">
+            {BEDROOM_OPTIONS.map(({ label, value }) => (
+              <button
+                key={value}
+                onClick={() =>
+                  handleFilterChange(
+                    "minBeds",
+                    filters.minBeds === value ? 0 : value
+                  )
+                }
+                className={cn(
+                  "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 border",
+                  filters.minBeds === value
+                    ? "bg-brand-navy text-white border-brand-navy"
+                    : "bg-white text-brand-navy border-gray-200 hover:border-brand-gold hover:text-brand-gold"
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </AccordionItem>
+
+        {/* Bathrooms */}
+        <AccordionItem value="bathrooms" title="Bathrooms">
+          <div className="flex flex-wrap gap-2">
+            {BATHROOM_OPTIONS.map(({ label, value }) => (
+              <button
+                key={value}
+                onClick={() =>
+                  handleFilterChange(
+                    "minBaths",
+                    filters.minBaths === value ? 0 : value
+                  )
+                }
+                className={cn(
+                  "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 border",
+                  filters.minBaths === value
+                    ? "bg-brand-navy text-white border-brand-navy"
+                    : "bg-white text-brand-navy border-gray-200 hover:border-brand-gold hover:text-brand-gold"
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </AccordionItem>
+
+        {/* Area (sqm) */}
+        <AccordionItem value="area" title="Area (sqm)">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="relative">
+              <input
+                type="number"
+                placeholder="Min"
+                value={filters.minArea || ""}
+                onChange={(e) =>
+                  handleFilterChange("minArea", Number(e.target.value) || 0)
+                }
+                className="w-full pl-3 pr-2 py-2.5 border border-gray-200 rounded-lg text-sm text-brand-navy placeholder:text-brand-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-gold"
+              />
+            </div>
+            <div className="relative">
+              <input
+                type="number"
+                placeholder="Max"
+                value={filters.maxArea || ""}
+                onChange={(e) =>
+                  handleFilterChange("maxArea", Number(e.target.value) || 0)
+                }
+                className="w-full pl-3 pr-2 py-2.5 border border-gray-200 rounded-lg text-sm text-brand-navy placeholder:text-brand-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-gold"
+              />
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 mt-3">
+            {[
+              { label: "< 100", min: 0, max: 100 },
+              { label: "100–300", min: 100, max: 300 },
+              { label: "300–500", min: 300, max: 500 },
+              { label: "500+", min: 500, max: 0 },
+            ].map((preset) => (
+              <button
+                key={preset.label}
+                onClick={() => {
+                  handleFilterChange("minArea", preset.min);
+                  handleFilterChange("maxArea", preset.max);
+                }}
+                className={cn(
+                  "px-2.5 py-1 rounded-full text-xs font-medium transition-all duration-200 border",
+                  filters.minArea === preset.min && filters.maxArea === preset.max
+                    ? "bg-brand-navy text-white border-brand-navy"
+                    : "bg-white text-brand-navy border-gray-200 hover:border-brand-gold hover:text-brand-gold"
+                )}
+              >
+                {preset.label} sqm
+              </button>
+            ))}
+          </div>
+        </AccordionItem>
+
+        {/* Furnishing */}
+        <AccordionItem value="furnishing" title="Furnishing">
+          <div className="space-y-2">
+            {FURNISHING_OPTIONS.map(({ label, value }) => (
+              <label
+                key={value}
+                className="flex items-center gap-3 cursor-pointer group"
+              >
+                <input
+                  type="checkbox"
+                  checked={filters.furnished.includes(value)}
+                  onChange={() => handleFurnishedToggle(value)}
+                  className="w-4 h-4 rounded border-gray-300 text-brand-gold focus:ring-brand-gold accent-brand-gold"
+                />
+                <span className="text-sm text-brand-navy group-hover:text-brand-gold transition-colors">
+                  {label}
+                </span>
+              </label>
+            ))}
+          </div>
+        </AccordionItem>
+
+        {/* Amenities */}
+        <AccordionItem value="amenities" title="Amenities">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+            {AMENITY_OPTIONS.map((amenity) => (
+              <label
+                key={amenity}
+                className="flex items-center gap-2 cursor-pointer group"
+              >
+                <input
+                  type="checkbox"
+                  checked={filters.amenities.includes(amenity)}
+                  onChange={() => handleAmenityToggle(amenity)}
+                  className="w-4 h-4 rounded border-gray-300 text-brand-gold focus:ring-brand-gold accent-brand-gold"
+                />
+                <span className="text-sm text-brand-navy group-hover:text-brand-gold transition-colors">
+                  {amenity}
+                </span>
+              </label>
+            ))}
+          </div>
+        </AccordionItem>
+      </AccordionPrimitive.Root>
     </div>
   );
 
@@ -362,7 +523,7 @@ function ListingsContent() {
           </aside>
 
           {/* Content Area */}
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0" ref={resultsRef}>
             {/* Top Bar */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
@@ -383,12 +544,9 @@ function ListingsContent() {
                 <p className="text-sm text-brand-slate hidden sm:block">
                   Showing{" "}
                   <span className="font-semibold text-brand-navy">
-                    {Math.min(
-                      (currentPage - 1) * ITEMS_PER_PAGE + 1,
-                      totalCount
-                    )}
-                    -
-                    {Math.min(currentPage * ITEMS_PER_PAGE, totalCount)}
+                    {totalCount > 0
+                      ? `${Math.min((currentPage - 1) * ITEMS_PER_PAGE + 1, totalCount)}-${Math.min(currentPage * ITEMS_PER_PAGE, totalCount)}`
+                      : "0"}
                   </span>{" "}
                   of{" "}
                   <span className="font-semibold text-brand-navy">
@@ -408,9 +566,23 @@ function ListingsContent() {
                       ? "bg-brand-navy text-white"
                       : "text-brand-slate hover:text-brand-navy"
                   )}
-                  aria-label="Grid view"
+                  aria-label="Grid view (3 columns)"
+                  title="3-column grid"
                 >
                   <LayoutGrid className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setViewMode("grid-2col")}
+                  className={cn(
+                    "p-2 rounded-md transition-all duration-200",
+                    viewMode === "grid-2col"
+                      ? "bg-brand-navy text-white"
+                      : "text-brand-slate hover:text-brand-navy"
+                  )}
+                  aria-label="Grid view (2 columns)"
+                  title="2-column grid"
+                >
+                  <Grid2x2 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setViewMode("list")}
@@ -421,6 +593,7 @@ function ListingsContent() {
                       : "text-brand-slate hover:text-brand-navy"
                   )}
                   aria-label="List view"
+                  title="List view"
                 >
                   <List className="w-4 h-4" />
                 </button>
@@ -434,7 +607,9 @@ function ListingsContent() {
                   className={cn(
                     viewMode === "grid"
                       ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"
-                      : "flex flex-col gap-4"
+                      : viewMode === "grid-2col"
+                        ? "grid grid-cols-1 sm:grid-cols-2 gap-6"
+                        : "flex flex-col gap-4"
                   )}
                 >
                   {paginatedProperties.map((property) => (

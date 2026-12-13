@@ -9,10 +9,17 @@ import {
   Zap,
   TrendingUp,
   Heart,
+  Star,
+  Quote,
 } from "lucide-react";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
 import ValuationForm from "./ValuationForm";
 import SellFAQ from "./SellFAQ";
+import { testimonials } from "@/data/testimonials";
+
+const sellerTestimonials = testimonials.filter(
+  (t) => t.role === "Seller" || t.role === "Property Investor"
+).slice(0, 2);
 
 export const metadata: Metadata = {
   title: "Sell Your Property",
@@ -157,7 +164,7 @@ export default function SellPage() {
           <SectionHeader
             eyebrow="Get Started"
             title="Request a Free Valuation"
-            subtitle="Fill in your property details and one of our valuers will contact you within 24 hours with a comprehensive market assessment."
+            subtitle="Fill in your property details and one of our valuers will contact you within 2 hours with a comprehensive market assessment."
           />
           <div className="mt-10">
             <ValuationForm />
@@ -211,6 +218,56 @@ export default function SellPage() {
           />
           <div className="mt-10">
             <SellFAQ />
+          </div>
+        </div>
+      </section>
+
+      {/* Seller Testimonials */}
+      <section className="py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-4">
+          <SectionHeader
+            eyebrow="Success Stories"
+            title="What Our Sellers Say"
+            subtitle="Hear from clients who trusted Shefa to sell their property."
+          />
+
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8">
+            {sellerTestimonials.map((t) => (
+              <div
+                key={t.id}
+                className="bg-brand-cream rounded-xl p-8 relative"
+              >
+                <Quote className="w-10 h-10 text-brand-gold/20 absolute top-6 right-6" />
+                <div className="flex items-center gap-1 mb-4">
+                  {Array.from({ length: t.rating }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className="w-4 h-4 text-brand-gold fill-brand-gold"
+                    />
+                  ))}
+                </div>
+                <p className="text-brand-navy font-display italic leading-relaxed mb-6 line-clamp-6">
+                  &ldquo;{t.content}&rdquo;
+                </p>
+                <div className="flex items-center gap-3 pt-4 border-t border-brand-cream-200">
+                  <Image
+                    src={t.photo}
+                    alt={t.name}
+                    width={48}
+                    height={48}
+                    className="rounded-full object-cover"
+                  />
+                  <div>
+                    <p className="font-semibold text-brand-navy text-sm">
+                      {t.name}
+                    </p>
+                    <p className="text-brand-gold text-xs">
+                      {t.role} &middot; {t.propertyType} in {t.location}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

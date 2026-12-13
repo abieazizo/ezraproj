@@ -7,7 +7,8 @@ import {
   Award,
   Heart,
   Phone,
-  Mail,
+  ExternalLink,
+  ArrowRight,
   Star,
   Globe,
   Building,
@@ -210,16 +211,18 @@ export default function AboutPage() {
             {agents.map((agent) => (
               <div
                 key={agent.id}
-                className="bg-white rounded-xl overflow-hidden shadow-card hover:shadow-card-lg transition-all duration-300"
+                className="bg-white rounded-xl overflow-hidden shadow-card hover:shadow-card-lg transition-all duration-300 text-center"
               >
                 {/* Photo */}
-                <div className="relative h-[280px]">
-                  <Image
-                    src={agent.photo}
-                    alt={agent.name}
-                    fill
-                    className="object-cover"
-                  />
+                <div className="pt-8 flex justify-center">
+                  <div className="relative w-[120px] h-[120px] rounded-full overflow-hidden">
+                    <Image
+                      src={agent.photo}
+                      alt={agent.name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
 
                 {/* Info */}
@@ -234,13 +237,13 @@ export default function AboutPage() {
                   </div>
 
                   {/* Languages */}
-                  <div className="flex items-center gap-2 text-sm text-brand-slate">
+                  <div className="flex items-center justify-center gap-2 text-sm text-brand-slate">
                     <Globe className="w-4 h-4 text-brand-gold flex-shrink-0" />
                     <span>{agent.languages.join(", ")}</span>
                   </div>
 
                   {/* Specialties */}
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap justify-center gap-1.5">
                     {agent.specialties.map((spec) => (
                       <span
                         key={spec}
@@ -252,34 +255,44 @@ export default function AboutPage() {
                   </div>
 
                   {/* Stats Row */}
-                  <div className="flex items-center gap-4 text-xs text-brand-slate">
+                  <div className="flex items-center justify-center gap-4 text-xs text-brand-slate">
                     <span className="flex items-center gap-1">
                       <Building className="w-3.5 h-3.5" />
                       {agent.listings} Listings
                     </span>
+                    <span>·</span>
                     <span className="flex items-center gap-1">
                       <Star className="w-3.5 h-3.5 text-brand-gold" />
-                      {agent.rating} ({agent.reviews} reviews)
+                      {agent.rating}
                     </span>
                   </div>
 
                   {/* Contact Buttons */}
                   <div className="flex gap-2 pt-2">
                     <Link
-                      href={`tel:${agent.phone}`}
-                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-brand-navy text-white text-sm font-medium hover:bg-brand-navy-800 transition-colors"
+                      href={agent.linkedin || '#'}
+                      className="flex items-center justify-center w-10 h-10 rounded-lg bg-brand-cream text-brand-navy hover:bg-brand-gold hover:text-white transition-colors"
+                      aria-label="LinkedIn"
                     >
-                      <Phone className="w-3.5 h-3.5" />
-                      Call
+                      <ExternalLink className="w-4 h-4" />
                     </Link>
                     <Link
-                      href={`mailto:${agent.email}`}
-                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-brand-navy text-brand-navy text-sm font-medium hover:bg-brand-cream transition-colors"
+                      href={`tel:${agent.phone}`}
+                      className="flex items-center justify-center w-10 h-10 rounded-lg bg-brand-cream text-brand-navy hover:bg-brand-gold hover:text-white transition-colors"
+                      aria-label="Phone"
                     >
-                      <Mail className="w-3.5 h-3.5" />
-                      Email
+                      <Phone className="w-4 h-4" />
                     </Link>
                   </div>
+
+                  {/* View Listings */}
+                  <Link
+                    href={`/listings?agent=${agent.id}`}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-brand-gold hover:text-brand-gold-400 transition-colors group"
+                  >
+                    View Listings
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
               </div>
             ))}

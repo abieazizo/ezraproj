@@ -18,6 +18,8 @@ import {
   TreePine,
   Star,
   Flame,
+  MapPinned,
+  BarChart3,
   Phone,
   MessageCircle,
 } from "lucide-react";
@@ -50,10 +52,12 @@ const propertyTypes = [
 const quickActions = [
   { label: "Featured Listings", href: "/listings?featured=true", icon: Star },
   { label: "Hot Deals", href: "/listings?badge=hot-deal", icon: Flame },
+  { label: "Map Search", href: "/listings?view=map", icon: MapPinned },
+  { label: "Market Report", href: "/blog/dubai-real-estate-market-outlook-2025", icon: BarChart3 },
 ];
 
 export default function Navbar() {
-  const scrolled = useScrolled(50);
+  const scrolled = useScrolled(80);
   const { count: wishlistCount } = useWishlist();
   const pathname = usePathname();
 

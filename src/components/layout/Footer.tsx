@@ -237,10 +237,25 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Clock className="h-5 w-5 text-brand-gold shrink-0 mt-0.5" />
                 <span className="text-sm text-white/70 leading-relaxed">
-                  Mon - Sat: 9:00 AM - 7:00 PM
+                  Mon–Thu: 9:00 AM – 7:00 PM
                   <br />
-                  Sunday: By Appointment
+                  Fri: 9:00 AM – 12:00 PM, 2:00 PM – 6:00 PM
+                  <br />
+                  Sat: 10:00 AM – 5:00 PM
+                  <br />
+                  Sun: Closed
                 </span>
+              </li>
+              <li>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Dubai+Marina+Marina+Plaza+Office+1204"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-brand-gold hover:text-brand-gold-400 transition-colors duration-200"
+                >
+                  <MapPin className="h-4 w-4" />
+                  Get Directions
+                </a>
               </li>
             </ul>
           </div>

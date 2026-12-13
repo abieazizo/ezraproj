@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Calendar, Tag, Share2, ExternalLink, Link2 } from "lucide-react";
+import { ArrowLeft, Clock, Calendar, Tag, Share2, ExternalLink, Link2, ArrowRight, List } from "lucide-react";
 import { blogPosts } from "@/data/blog";
 import { listings } from "@/data/listings";
 import PropertyCard from "@/components/ui-custom/PropertyCard";
@@ -14,6 +14,31 @@ interface PageProps {
 
 function getPostBySlug(slug: string) {
   return blogPosts.find((p) => p.slug === slug);
+}
+
+function extractH2Headings(html: string): { id: string; text: string }[] {
+  const matches = Array.from(html.matchAll(/<h2[^>]*>(.*?)<\/h2>/gi));
+  const headings: { id: string; text: string }[] = [];
+  for (const match of matches) {
+    const text = match[1].replace(/<[^>]+>/g, "").trim();
+    const id = text
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+    headings.push({ id, text });
+  }
+  return headings;
+}
+
+function addIdsToH2s(html: string): string {
+  return html.replace(/<h2([^>]*)>(.*?)<\/h2>/gi, (_match, attrs, inner) => {
+    const text = inner.replace(/<[^>]+>/g, "").trim();
+    const id = text
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+    return `<h2${attrs} id="${id}">${inner}</h2>`;
+  });
 }
 
 export function generateStaticParams() {
@@ -68,6 +93,9 @@ export default function BlogPostPage({ params }: PageProps) {
     .slice(0, 2);
 
   const latestListings = listings.slice(0, 3);
+
+  const tocHeadings = extractH2Headings(post.content);
+  const contentWithIds = addIdsToH2s(post.content);
 
   const shareUrl = `https://shefa.ae/blog/${post.slug}`;
 
@@ -152,7 +180,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   prose-blockquote:border-l-brand-gold prose-blockquote:bg-brand-cream prose-blockquote:rounded-r-xl prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:not-italic
                   prose-blockquote:text-brand-navy prose-blockquote:font-display
                 "
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: contentWithIds }}
               />
 
               {/* Tags */}
@@ -262,6 +290,22 @@ export default function BlogPostPage({ params }: PageProps) {
                   </div>
                 </div>
               )}
+              {/* CTA */}
+              <div className="mt-12 bg-brand-navy rounded-xl p-8 text-center">
+                <h3 className="font-display text-2xl font-bold text-white mb-2">
+                  Looking for Properties?
+                </h3>
+                <p className="text-white/70 mb-6">
+                  Browse our curated selection of premium properties across the UAE.
+                </p>
+                <Link
+                  href="/listings"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-brand-gold text-white rounded-full font-semibold hover:bg-brand-gold-400 transition-colors"
+                >
+                  Browse Our Listings
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </article>
 
             {/* Sidebar (30%) */}
@@ -287,6 +331,33 @@ export default function BlogPostPage({ params }: PageProps) {
                     Get in Touch
                   </Link>
                 </div>
+
+                {/* Table of Contents */}
+                {tocHeadings.length > 0 && (
+                  <div className="bg-white rounded-xl p-6 shadow-card">
+                    <h3 className="font-display text-lg font-bold text-brand-navy mb-3 flex items-center gap-2">
+                      <List className="w-4 h-4 text-brand-gold" />
+                      In This Article
+                    </h3>
+                    <nav>
+                      <ol className="space-y-2">
+                        {tocHeadings.map((h, i) => (
+                          <li key={h.id}>
+                            <a
+                              href={`#${h.id}`}
+                              className="text-sm text-brand-slate hover:text-brand-gold transition-colors flex items-baseline gap-2"
+                            >
+                              <span className="text-brand-gold/50 text-xs font-mono">
+                                {String(i + 1).padStart(2, "0")}
+                              </span>
+                              {h.text}
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </nav>
+                  </div>
+                )}
 
                 {/* Latest Listings */}
                 <div>

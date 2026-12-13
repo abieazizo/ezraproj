@@ -49,12 +49,22 @@ const config: Config = {
           "0%,100%": { transform: "translateY(0px)" },
           "50%": { transform: "translateY(-8px)" },
         },
+        "accordion-open": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-close": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
       },
       animation: {
         shimmer: "shimmer 2.5s linear infinite",
         fadeInUp: "fadeInUp 0.6s ease-out forwards",
         pulse_gold: "pulse_gold 2s ease-in-out infinite",
         float: "float 3s ease-in-out infinite",
+        "accordion-open": "accordion-open 0.2s ease-out",
+        "accordion-close": "accordion-close 0.2s ease-out",
       },
       boxShadow: {
         card: "0 4px 24px rgba(10,22,40,0.08)",
