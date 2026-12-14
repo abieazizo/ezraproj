@@ -2,11 +2,33 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Calendar, Tag, Share2, ExternalLink, Link2 } from "lucide-react";
+import { ArrowLeft, Clock, Calendar, Tag, Share2, ExternalLink, Link2, List } from "lucide-react";
 import { blogPosts } from "@/data/blog";
 import { listings } from "@/data/listings";
 import PropertyCard from "@/components/ui-custom/PropertyCard";
 import { format } from "date-fns";
+
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+function extractHeadings(html: string): { id: string; text: string }[] {
+  const matches = html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g);
+  return Array.from(matches).map((m) => ({
+    id: slugifyHeading(m[1]),
+    text: m[1],
+  }));
+}
+
+function injectHeadingIds(html: string): string {
+  return html.replace(/<h2>([^<]+)<\/h2>/g, (_match, text: string) => {
+    const id = slugifyHeading(text);
+    return `<h2 id="${id}">${text}</h2>`;
+  });
+}
 
 interface PageProps {
   params: { slug: string };
@@ -152,7 +174,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   prose-blockquote:border-l-brand-gold prose-blockquote:bg-brand-cream prose-blockquote:rounded-r-xl prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:not-italic
                   prose-blockquote:text-brand-navy prose-blockquote:font-display
                 "
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: injectHeadingIds(post.content) }}
               />
 
               {/* Tags */}
@@ -287,6 +309,37 @@ export default function BlogPostPage({ params }: PageProps) {
                     Get in Touch
                   </Link>
                 </div>
+
+                {/* In This Article */}
+                {(() => {
+                  const headings = extractHeadings(post.content);
+                  if (headings.length === 0) return null;
+                  return (
+                    <div className="border border-gray-200 rounded-xl p-5">
+                      <h3 className="flex items-center gap-2 font-display text-lg font-bold text-brand-navy mb-3">
+                        <List className="w-4 h-4 text-brand-gold" />
+                        In This Article
+                      </h3>
+                      <nav>
+                        <ol className="space-y-2 list-none pl-0">
+                          {headings.map((h, i) => (
+                            <li key={h.id}>
+                              <a
+                                href={`#${h.id}`}
+                                className="flex items-start gap-2 text-sm text-brand-slate hover:text-brand-gold transition-colors"
+                              >
+                                <span className="text-brand-gold/60 font-semibold text-xs mt-0.5">
+                                  {String(i + 1).padStart(2, "0")}
+                                </span>
+                                <span className="line-clamp-2">{h.text}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ol>
+                      </nav>
+                    </div>
+                  );
+                })()}
 
                 {/* Latest Listings */}
                 <div>

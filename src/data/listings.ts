@@ -1211,6 +1211,10 @@ export const listings: Property[] = [
       "Parking",
       "24/7 Security",
       "Retail Nearby",
+      "CCTV",
+      "Reception Area",
+      "Meeting Rooms",
+      "High-Speed Internet",
     ],
     features: [
       "Open-plan layout easily customizable for any business",
@@ -1260,7 +1264,14 @@ export const listings: Property[] = [
       parking: 0,
       furnished: "unfurnished",
     },
-    amenities: [],
+    amenities: [
+      "24/7 Security",
+      "Gated Community",
+      "Retail Nearby",
+      "Road Access",
+      "Utility Connections",
+      "EV Charging",
+    ],
     features: [
       "Direct frontage on the 18-hole championship golf course",
       "Approved plans for a 15,000 sq ft custom villa included",
@@ -1306,7 +1317,14 @@ export const listings: Property[] = [
       parking: 0,
       furnished: "unfurnished",
     },
-    amenities: [],
+    amenities: [
+      "24/7 Security",
+      "Road Access",
+      "Utility Connections",
+      "Retail Nearby",
+      "EV Charging",
+      "CCTV",
+    ],
     features: [
       "Canal-front position with G+20 building permission",
       "Permitted for mixed-use residential and retail development",
@@ -1361,6 +1379,10 @@ export const listings: Property[] = [
       "Parking",
       "24/7 Security",
       "Retail Nearby",
+      "CCTV",
+      "Street Frontage",
+      "Loading Area",
+      "HVAC",
     ],
     features: [
       "Ground-floor unit with 12-meter frontage on Marina Walk promenade",
