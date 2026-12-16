@@ -9,6 +9,7 @@ interface SectionHeaderProps {
   align?: "left" | "center" | "right";
   action?: { label: string; href: string };
   className?: string;
+  dark?: boolean;
 }
 
 export default function SectionHeader({
@@ -18,6 +19,7 @@ export default function SectionHeader({
   align = "center",
   action,
   className,
+  dark = false,
 }: SectionHeaderProps) {
   const alignClass = {
     left: "text-left items-start",
@@ -33,7 +35,12 @@ export default function SectionHeader({
         </span>
       )}
 
-      <h2 className="font-display text-4xl md:text-5xl font-bold text-brand-navy">
+      <h2
+        className={cn(
+          "font-display text-4xl md:text-5xl font-bold",
+          dark ? "text-white" : "text-brand-navy"
+        )}
+      >
         {title}
       </h2>
 
@@ -47,7 +54,8 @@ export default function SectionHeader({
       {subtitle && (
         <p
           className={cn(
-            "text-brand-slate text-lg max-w-[580px]",
+            "text-lg max-w-[580px]",
+            dark ? "text-white/70" : "text-brand-slate",
             align === "center" && "mx-auto"
           )}
         >
