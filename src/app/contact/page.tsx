@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
+import dynamic from "next/dynamic";
 import {
   MapPin,
   Phone,
@@ -15,6 +16,11 @@ import {
 import SectionHeader from "@/components/ui-custom/SectionHeader";
 import { agents } from "@/data/agents";
 import { z } from "zod";
+
+const MapView = dynamic(
+  () => import("@/components/ui-custom/MapView"),
+  { ssr: false }
+);
 
 // Metadata for client components must be exported from a separate file or parent layout.
 // Using head metadata via document title for client component pages.
@@ -52,7 +58,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-brand-navy py-16 md:py-20">
+      <section className="bg-brand-navy pt-28 pb-16 md:pb-20">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <p className="text-brand-gold uppercase tracking-[0.2em] text-sm font-semibold mb-4">
             Get in Touch
@@ -347,24 +353,21 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Map Placeholder */}
-              <div className="bg-gray-100 rounded-xl overflow-hidden h-[280px] flex items-center justify-center relative">
-                <div className="text-center space-y-3">
-                  <MapPin className="w-10 h-10 text-brand-gold mx-auto" />
-                  <p className="text-brand-navy font-semibold">
-                    Bay Square, Business Bay
-                  </p>
-                  <p className="text-brand-slate text-sm">Dubai, UAE</p>
-                  <Link
-                    href="https://maps.google.com/?q=Bay+Square+Business+Bay+Dubai"
-                    target="_blank"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-navy text-white rounded-lg text-sm font-medium hover:bg-brand-navy-800 transition-colors"
-                  >
-                    <MapPin className="w-3.5 h-3.5" />
-                    Open in Google Maps
-                  </Link>
-                </div>
-              </div>
+              {/* Map */}
+              <MapView
+                lat={25.1860}
+                lng={55.2628}
+                zoom={16}
+                height="350px"
+              />
+              <Link
+                href="https://maps.google.com/?q=Bay+Square+Business+Bay+Dubai"
+                target="_blank"
+                className="inline-flex items-center gap-1.5 mt-3 text-sm text-brand-gold hover:text-brand-gold-400 font-medium transition-colors"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                Open in Google Maps
+              </Link>
             </div>
           </div>
         </div>
