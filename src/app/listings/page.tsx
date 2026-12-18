@@ -2,11 +2,13 @@
 
 import { Suspense, useState, useMemo, useCallback } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   SlidersHorizontal,
   X,
   LayoutGrid,
   List,
+  Map as MapIcon,
   ChevronLeft,
   ChevronRight,
   Home,
@@ -17,6 +19,11 @@ import { cn } from "@/lib/utils";
 import { useFilters } from "@/hooks/useFilters";
 import PropertyCard from "@/components/ui-custom/PropertyCard";
 import type { PropertyType, DealType, FilterState } from "@/types";
+
+const ListingsMapView = dynamic(
+  () => import("@/components/ui-custom/ListingsMapView"),
+  { ssr: false }
+);
 
 const ITEMS_PER_PAGE = 12;
 
@@ -63,7 +70,7 @@ function ListingsContent() {
     hasActiveFilters,
   } = useFilters();
 
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [viewMode, setViewMode] = useState<"grid" | "list" | "map">("grid");
   const [currentPage, setCurrentPage] = useState(1);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -424,11 +431,28 @@ function ListingsContent() {
                 >
                   <List className="w-4 h-4" />
                 </button>
+                <button
+                  onClick={() => setViewMode("map")}
+                  className={cn(
+                    "p-2 rounded-md transition-all duration-200",
+                    viewMode === "map"
+                      ? "bg-brand-navy text-white"
+                      : "text-brand-slate hover:text-brand-navy"
+                  )}
+                  aria-label="Map view"
+                >
+                  <MapIcon className="w-4 h-4" />
+                </button>
               </div>
             </div>
 
+            {/* Map View */}
+            {viewMode === "map" && (
+              <ListingsMapView properties={filteredProperties} />
+            )}
+
             {/* Property Grid / List */}
-            {paginatedProperties.length > 0 ? (
+            {viewMode !== "map" && paginatedProperties.length > 0 ? (
               <>
                 <div
                   className={cn(
@@ -527,7 +551,7 @@ function ListingsContent() {
                   </div>
                 )}
               </>
-            ) : (
+            ) : viewMode !== "map" ? (
               /* Empty State */
               <div className="flex flex-col items-center justify-center py-20 text-center">
                 <div className="w-20 h-20 rounded-full bg-brand-cream flex items-center justify-center mb-6">
@@ -547,7 +571,7 @@ function ListingsContent() {
                   Reset All Filters
                 </button>
               </div>
-            )}
+            ) : null}
           </div>
         </div>
       </div>
