@@ -45,6 +45,11 @@ const MortgageCalculator = dynamic(
   { ssr: false }
 );
 
+const LeafletMap = dynamic(
+  () => import("@/components/ui-custom/LeafletMap"),
+  { ssr: false }
+);
+
 interface PageProps {
   params: { slug: string };
 }
@@ -362,24 +367,28 @@ export default function PropertyDetailPage({ params }: PageProps) {
                   Location
                 </h2>
 
-                {/* Map placeholder */}
-                <div className="relative bg-white rounded-xl overflow-hidden border border-gray-200 h-[300px] flex flex-col items-center justify-center">
-                  <MapPin className="w-10 h-10 text-brand-gold mb-3" />
-                  <p className="text-brand-navy font-semibold mb-1">
-                    {property.location.address}
-                  </p>
-                  <p className="text-sm text-brand-slate mb-4">
-                    {property.location.neighborhood},{" "}
-                    {property.location.city}
-                  </p>
+                {/* Map */}
+                <div className="relative bg-white rounded-xl overflow-hidden border border-gray-200 h-[400px]">
+                  <LeafletMap
+                    center={[property.location.lat, property.location.lng]}
+                    zoom={property.location.mapZoom || 15}
+                    markers={[
+                      {
+                        position: [property.location.lat, property.location.lng],
+                        popup: property.title,
+                      },
+                    ]}
+                  />
+                </div>
+                <div className="flex justify-end mt-2">
                   <a
                     href={`https://www.google.com/maps/search/?api=1&query=${property.location.lat},${property.location.lng}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-brand-gold text-white text-sm font-semibold rounded-lg hover:bg-brand-gold-400 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm text-brand-gold hover:text-brand-gold-400 font-medium transition-colors"
                   >
-                    <ExternalLink className="w-4 h-4" />
-                    View on Google Maps
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    Open in Google Maps
                   </a>
                 </div>
 

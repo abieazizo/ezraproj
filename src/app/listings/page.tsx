@@ -1,12 +1,14 @@
 "use client";
 
-import { Suspense, useState, useMemo, useCallback } from "react";
+import { Suspense, useState, useMemo, useCallback, useRef } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   SlidersHorizontal,
   X,
   LayoutGrid,
   List,
+  Map as MapIcon,
   ChevronLeft,
   ChevronRight,
   Home,
@@ -17,6 +19,11 @@ import { cn } from "@/lib/utils";
 import { useFilters } from "@/hooks/useFilters";
 import PropertyCard from "@/components/ui-custom/PropertyCard";
 import type { PropertyType, DealType, FilterState } from "@/types";
+
+const LeafletMap = dynamic(
+  () => import("@/components/ui-custom/LeafletMap"),
+  { ssr: false }
+);
 
 const ITEMS_PER_PAGE = 12;
 
@@ -45,6 +52,21 @@ const BATHROOM_OPTIONS = [
   { label: "4+", value: 4 },
 ];
 
+const FURNISHING_OPTIONS = [
+  { label: "Unfurnished", value: "unfurnished" },
+  { label: "Semi-Furnished", value: "semi-furnished" },
+  { label: "Fully Furnished", value: "fully-furnished" },
+];
+
+const AMENITY_OPTIONS = [
+  "Pool",
+  "Gym",
+  "Sea View",
+  "Parking",
+  "24/7 Security",
+  "Private Garden",
+];
+
 const SORT_OPTIONS: { label: string; value: FilterState["sortBy"] }[] = [
   { label: "Newest", value: "newest" },
   { label: "Price: Low to High", value: "price-asc" },
@@ -63,9 +85,11 @@ function ListingsContent() {
     hasActiveFilters,
   } = useFilters();
 
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [viewMode, setViewMode] = useState<"grid" | "list" | "map">("grid");
   const [currentPage, setCurrentPage] = useState(1);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [selectedMapProperty, setSelectedMapProperty] = useState<string | null>(null);
+  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   // Pagination
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE);
@@ -294,6 +318,93 @@ function ListingsContent() {
         </div>
       </div>
 
+      {/* Area (sqm) */}
+      <div className="space-y-3">
+        <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
+          Area (sqm)
+        </h3>
+        <div className="grid grid-cols-2 gap-3">
+          <input
+            type="number"
+            placeholder="Min"
+            value={filters.minArea || ""}
+            onChange={(e) =>
+              handleFilterChange("minArea", Number(e.target.value) || 0)
+            }
+            className="w-full pl-3 pr-2 py-2.5 border border-gray-200 rounded-lg text-sm text-brand-navy placeholder:text-brand-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-gold"
+          />
+          <input
+            type="number"
+            placeholder="Max"
+            value={filters.maxArea || ""}
+            onChange={(e) =>
+              handleFilterChange("maxArea", Number(e.target.value) || 0)
+            }
+            className="w-full pl-3 pr-2 py-2.5 border border-gray-200 rounded-lg text-sm text-brand-navy placeholder:text-brand-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-gold"
+          />
+        </div>
+      </div>
+
+      {/* Furnishing */}
+      <div className="space-y-3">
+        <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
+          Furnishing
+        </h3>
+        <div className="space-y-2">
+          {FURNISHING_OPTIONS.map(({ label, value }) => (
+            <label
+              key={value}
+              className="flex items-center gap-3 cursor-pointer group"
+            >
+              <input
+                type="checkbox"
+                checked={filters.furnished.includes(value)}
+                onChange={() => {
+                  const next = filters.furnished.includes(value)
+                    ? filters.furnished.filter((f) => f !== value)
+                    : [...filters.furnished, value];
+                  handleFilterChange("furnished", next);
+                }}
+                className="w-4 h-4 rounded border-gray-300 text-brand-gold focus:ring-brand-gold accent-brand-gold"
+              />
+              <span className="text-sm text-brand-navy group-hover:text-brand-gold transition-colors">
+                {label}
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      {/* Amenities */}
+      <div className="space-y-3">
+        <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
+          Amenities
+        </h3>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+          {AMENITY_OPTIONS.map((amenity) => (
+            <label
+              key={amenity}
+              className="flex items-center gap-2 cursor-pointer group"
+            >
+              <input
+                type="checkbox"
+                checked={filters.amenities.includes(amenity)}
+                onChange={() => {
+                  const next = filters.amenities.includes(amenity)
+                    ? filters.amenities.filter((a) => a !== amenity)
+                    : [...filters.amenities, amenity];
+                  handleFilterChange("amenities", next);
+                }}
+                className="w-4 h-4 rounded border-gray-300 text-brand-gold focus:ring-brand-gold accent-brand-gold"
+              />
+              <span className="text-sm text-brand-navy group-hover:text-brand-gold transition-colors">
+                {amenity}
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+
       {/* Sort By */}
       <div className="space-y-3">
         <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
@@ -424,11 +535,65 @@ function ListingsContent() {
                 >
                   <List className="w-4 h-4" />
                 </button>
+                <button
+                  onClick={() => { setViewMode("map"); setSelectedMapProperty(null); }}
+                  className={cn(
+                    "p-2 rounded-md transition-all duration-200",
+                    viewMode === "map"
+                      ? "bg-brand-navy text-white"
+                      : "text-brand-slate hover:text-brand-navy"
+                  )}
+                  aria-label="Map view"
+                >
+                  <MapIcon className="w-4 h-4" />
+                </button>
               </div>
             </div>
 
-            {/* Property Grid / List */}
-            {paginatedProperties.length > 0 ? (
+            {/* Property Grid / List / Map */}
+            {viewMode === "map" && filteredProperties.length > 0 ? (
+              <div className="flex gap-4 h-[calc(100vh-280px)] min-h-[500px]">
+                {/* Card list — 40% */}
+                <div className="w-[40%] overflow-y-auto space-y-3 pr-2 hidden md:block">
+                  {filteredProperties.map((property) => (
+                    <div
+                      key={property.id}
+                      ref={(el) => { cardRefs.current[property.id] = el; }}
+                      className={cn(
+                        "transition-all duration-200 rounded-xl",
+                        selectedMapProperty === property.id
+                          ? "ring-2 ring-brand-gold shadow-gold"
+                          : ""
+                      )}
+                    >
+                      <PropertyCard
+                        property={property}
+                        variant="compact"
+                        className="cursor-pointer"
+                      />
+                    </div>
+                  ))}
+                </div>
+                {/* Map — 60% */}
+                <div className="flex-1 md:w-[60%] rounded-xl overflow-hidden border border-gray-200">
+                  <LeafletMap
+                    center={[25.2048, 55.2708]}
+                    zoom={11}
+                    markers={filteredProperties.map((p) => ({
+                      position: [p.location.lat, p.location.lng] as [number, number],
+                      popup: `${p.title} — ${p.currency} ${p.price.toLocaleString()}`,
+                      id: p.id,
+                    }))}
+                    selectedMarkerId={selectedMapProperty || undefined}
+                    onMarkerClick={(id) => {
+                      setSelectedMapProperty(id);
+                      const el = cardRefs.current[id];
+                      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }}
+                  />
+                </div>
+              </div>
+            ) : paginatedProperties.length > 0 ? (
               <>
                 <div
                   className={cn(
