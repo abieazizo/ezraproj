@@ -9,6 +9,8 @@ import {
   Zap,
   TrendingUp,
   Heart,
+  Star,
+  Quote,
 } from "lucide-react";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
 import ValuationForm from "./ValuationForm";
@@ -79,6 +81,23 @@ const advantages = [
     stat: "End-to-End Service",
     description:
       "From initial valuation to final key handover, a dedicated transaction manager handles every detail so you can focus on what matters most to you.",
+  },
+];
+
+const sellerTestimonials = [
+  {
+    name: "Khalid Bin Rashid",
+    photo: "https://randomuser.me/api/portraits/men/28.jpg",
+    content:
+      "I listed my five-bedroom villa in Arabian Ranches with Shefa after two other agencies failed to find a buyer in over six months. Fatima took over the listing, recommended strategic staging improvements, and repositioned the pricing based on detailed market analysis. Within three weeks, we had multiple offers above asking price. She turned a frustrating experience into a triumphant sale.",
+    location: "Arabian Ranches",
+  },
+  {
+    name: "Jonathan Pierce",
+    photo: "https://randomuser.me/api/portraits/men/55.jpg",
+    content:
+      "Selling our penthouse in DIFC was emotionally difficult — it was our family home for eight years. Omar at Shefa handled the entire process with sensitivity and professionalism. His marketing brought in serious buyers from day one, and he negotiated a final price 12% above our initial expectations. From valuation to DLD transfer, everything was handled flawlessly. I cannot recommend Shefa highly enough.",
+    location: "DIFC, Dubai",
   },
 ];
 
@@ -201,8 +220,55 @@ export default function SellPage() {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* Seller Testimonials */}
       <section className="py-20 bg-brand-cream">
+        <div className="max-w-5xl mx-auto px-4">
+          <SectionHeader
+            eyebrow="Success Stories"
+            title="What Our Sellers Say"
+            subtitle="Real results from real sellers who trusted Shefa."
+          />
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+            {sellerTestimonials.map((t) => (
+              <div
+                key={t.name}
+                className="bg-white rounded-xl p-6 shadow-card flex flex-col sm:flex-row gap-5 relative"
+              >
+                <Quote className="absolute top-4 right-4 w-8 h-8 text-brand-gold/15" />
+                <Image
+                  src={t.photo}
+                  alt={t.name}
+                  width={72}
+                  height={72}
+                  className="rounded-full object-cover flex-shrink-0 w-[72px] h-[72px]"
+                />
+                <div className="flex-1">
+                  <div className="flex gap-0.5 mb-2">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="w-4 h-4 fill-brand-gold text-brand-gold"
+                      />
+                    ))}
+                  </div>
+                  <p className="text-brand-slate text-sm leading-relaxed mb-3">
+                    &ldquo;{t.content}&rdquo;
+                  </p>
+                  <p className="font-semibold text-brand-navy text-sm">
+                    {t.name}
+                  </p>
+                  <p className="text-xs text-brand-gold">
+                    Seller &middot; {t.location}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4">
           <SectionHeader
             eyebrow="Common Questions"

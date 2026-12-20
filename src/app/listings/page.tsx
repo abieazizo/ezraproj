@@ -6,12 +6,15 @@ import {
   SlidersHorizontal,
   X,
   LayoutGrid,
+  Columns2,
   List,
+  Map,
   ChevronLeft,
   ChevronRight,
   Home,
   ChevronRight as ChevronBreadcrumb,
   Search,
+  MapPin,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useFilters } from "@/hooks/useFilters";
@@ -52,6 +55,21 @@ const SORT_OPTIONS: { label: string; value: FilterState["sortBy"] }[] = [
   { label: "Most Popular", value: "popular" },
 ];
 
+const FURNISHING_OPTIONS = [
+  { label: "Unfurnished", value: "unfurnished" },
+  { label: "Semi-Furnished", value: "semi-furnished" },
+  { label: "Fully Furnished", value: "fully-furnished" },
+];
+
+const AMENITY_OPTIONS = [
+  "Pool",
+  "Gym",
+  "Sea View",
+  "Parking",
+  "24/7 Security",
+  "Private Garden",
+];
+
 function ListingsContent() {
   const {
     filters,
@@ -63,7 +81,7 @@ function ListingsContent() {
     hasActiveFilters,
   } = useFilters();
 
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [viewMode, setViewMode] = useState<"grid3" | "grid2" | "list" | "map">("grid3");
   const [currentPage, setCurrentPage] = useState(1);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -294,6 +312,93 @@ function ListingsContent() {
         </div>
       </div>
 
+      {/* Area (sqm) */}
+      <div className="space-y-3">
+        <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
+          Area (sqm)
+        </h3>
+        <div className="grid grid-cols-2 gap-3">
+          <input
+            type="number"
+            placeholder="Min"
+            value={filters.minArea || ""}
+            onChange={(e) =>
+              handleFilterChange("minArea", Number(e.target.value) || 0)
+            }
+            className="w-full pl-3 pr-2 py-2.5 border border-gray-200 rounded-lg text-sm text-brand-navy placeholder:text-brand-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-gold"
+          />
+          <input
+            type="number"
+            placeholder="Max"
+            value={filters.maxArea || ""}
+            onChange={(e) =>
+              handleFilterChange("maxArea", Number(e.target.value) || 0)
+            }
+            className="w-full pl-3 pr-2 py-2.5 border border-gray-200 rounded-lg text-sm text-brand-navy placeholder:text-brand-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold/30 focus:border-brand-gold"
+          />
+        </div>
+      </div>
+
+      {/* Furnishing */}
+      <div className="space-y-3">
+        <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
+          Furnishing
+        </h3>
+        <div className="space-y-2">
+          {FURNISHING_OPTIONS.map(({ label, value }) => (
+            <label
+              key={value}
+              className="flex items-center gap-3 cursor-pointer group"
+            >
+              <input
+                type="checkbox"
+                checked={filters.furnished.includes(value)}
+                onChange={() => {
+                  const next = filters.furnished.includes(value)
+                    ? filters.furnished.filter((f) => f !== value)
+                    : [...filters.furnished, value];
+                  handleFilterChange("furnished", next);
+                }}
+                className="w-4 h-4 rounded border-gray-300 text-brand-gold focus:ring-brand-gold accent-brand-gold"
+              />
+              <span className="text-sm text-brand-navy group-hover:text-brand-gold transition-colors">
+                {label}
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      {/* Amenities */}
+      <div className="space-y-3">
+        <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
+          Amenities
+        </h3>
+        <div className="grid grid-cols-2 gap-2">
+          {AMENITY_OPTIONS.map((amenity) => (
+            <label
+              key={amenity}
+              className="flex items-center gap-2 cursor-pointer group"
+            >
+              <input
+                type="checkbox"
+                checked={filters.amenities.includes(amenity)}
+                onChange={() => {
+                  const next = filters.amenities.includes(amenity)
+                    ? filters.amenities.filter((a) => a !== amenity)
+                    : [...filters.amenities, amenity];
+                  handleFilterChange("amenities", next);
+                }}
+                className="w-4 h-4 rounded border-gray-300 text-brand-gold focus:ring-brand-gold accent-brand-gold"
+              />
+              <span className="text-sm text-brand-navy group-hover:text-brand-gold transition-colors">
+                {amenity}
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+
       {/* Sort By */}
       <div className="space-y-3">
         <h3 className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
@@ -401,16 +506,30 @@ function ListingsContent() {
               {/* View Toggle */}
               <div className="flex items-center gap-1 bg-white rounded-lg shadow-card p-1">
                 <button
-                  onClick={() => setViewMode("grid")}
+                  onClick={() => setViewMode("grid3")}
                   className={cn(
                     "p-2 rounded-md transition-all duration-200",
-                    viewMode === "grid"
+                    viewMode === "grid3"
                       ? "bg-brand-navy text-white"
                       : "text-brand-slate hover:text-brand-navy"
                   )}
-                  aria-label="Grid view"
+                  aria-label="Grid 3-column view"
+                  title="3 Columns"
                 >
                   <LayoutGrid className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setViewMode("grid2")}
+                  className={cn(
+                    "p-2 rounded-md transition-all duration-200",
+                    viewMode === "grid2"
+                      ? "bg-brand-navy text-white"
+                      : "text-brand-slate hover:text-brand-navy"
+                  )}
+                  aria-label="Grid 2-column view"
+                  title="2 Columns"
+                >
+                  <Columns2 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setViewMode("list")}
@@ -421,30 +540,72 @@ function ListingsContent() {
                       : "text-brand-slate hover:text-brand-navy"
                   )}
                   aria-label="List view"
+                  title="List"
                 >
                   <List className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setViewMode("map")}
+                  className={cn(
+                    "p-2 rounded-md transition-all duration-200",
+                    viewMode === "map"
+                      ? "bg-brand-navy text-white"
+                      : "text-brand-slate hover:text-brand-navy"
+                  )}
+                  aria-label="Map view"
+                  title="Map"
+                >
+                  <Map className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            {/* Property Grid / List */}
+            {/* Property Grid / List / Map */}
             {paginatedProperties.length > 0 ? (
               <>
-                <div
-                  className={cn(
-                    viewMode === "grid"
-                      ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"
-                      : "flex flex-col gap-4"
-                  )}
-                >
-                  {paginatedProperties.map((property) => (
-                    <PropertyCard
-                      key={property.id}
-                      property={property}
-                      variant={viewMode === "list" ? "horizontal" : "default"}
-                    />
-                  ))}
-                </div>
+                {viewMode === "map" ? (
+                  <div className="flex gap-6 h-[calc(100vh-280px)]">
+                    {/* Card list */}
+                    <div className="w-2/5 overflow-y-auto space-y-4 pr-2">
+                      {paginatedProperties.map((property) => (
+                        <PropertyCard
+                          key={property.id}
+                          property={property}
+                          variant="compact"
+                        />
+                      ))}
+                    </div>
+                    {/* Map placeholder */}
+                    <div className="w-3/5 bg-brand-cream rounded-xl border border-gray-200 flex flex-col items-center justify-center text-center p-8">
+                      <MapPin className="w-12 h-12 text-brand-gold mb-4" />
+                      <h3 className="font-display text-lg font-bold text-brand-navy mb-2">
+                        Map View
+                      </h3>
+                      <p className="text-sm text-brand-slate max-w-sm">
+                        Interactive map showing {totalCount} properties across Dubai.
+                        Use the list on the left to browse properties.
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    className={cn(
+                      viewMode === "grid3"
+                        ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"
+                        : viewMode === "grid2"
+                          ? "grid grid-cols-1 sm:grid-cols-2 gap-6"
+                          : "flex flex-col gap-4"
+                    )}
+                  >
+                    {paginatedProperties.map((property) => (
+                      <PropertyCard
+                        key={property.id}
+                        property={property}
+                        variant={viewMode === "list" ? "horizontal" : "default"}
+                      />
+                    ))}
+                  </div>
+                )}
 
                 {/* Pagination */}
                 {totalPages > 1 && (

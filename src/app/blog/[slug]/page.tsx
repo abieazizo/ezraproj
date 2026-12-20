@@ -2,11 +2,34 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Calendar, Tag, Share2, ExternalLink, Link2 } from "lucide-react";
+import { ArrowLeft, Clock, Calendar, Tag, Share2, ExternalLink, Link2, List } from "lucide-react";
 import { blogPosts } from "@/data/blog";
 import { listings } from "@/data/listings";
 import PropertyCard from "@/components/ui-custom/PropertyCard";
 import { format } from "date-fns";
+
+function extractHeadings(html: string): { text: string; id: string }[] {
+  const matches = html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g);
+  return Array.from(matches).map((m) => {
+    const text = m[1].replace(/<[^>]*>/g, "");
+    const id = text
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    return { text, id };
+  });
+}
+
+function addHeadingIds(html: string): string {
+  return html.replace(/<h2([^>]*)>(.*?)<\/h2>/g, (_match, attrs, inner) => {
+    const text = inner.replace(/<[^>]*>/g, "");
+    const id = text
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    return `<h2${attrs} id="${id}">${inner}</h2>`;
+  });
+}
 
 interface PageProps {
   params: { slug: string };
@@ -69,6 +92,7 @@ export default function BlogPostPage({ params }: PageProps) {
 
   const latestListings = listings.slice(0, 3);
 
+  const headings = extractHeadings(post.content);
   const shareUrl = `https://shefa.ae/blog/${post.slug}`;
 
   return (
@@ -152,7 +176,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   prose-blockquote:border-l-brand-gold prose-blockquote:bg-brand-cream prose-blockquote:rounded-r-xl prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:not-italic
                   prose-blockquote:text-brand-navy prose-blockquote:font-display
                 "
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: addHeadingIds(post.content) }}
               />
 
               {/* Tags */}
@@ -267,6 +291,28 @@ export default function BlogPostPage({ params }: PageProps) {
             {/* Sidebar (30%) */}
             <aside className="w-full lg:w-[30%]">
               <div className="lg:sticky lg:top-24 space-y-8">
+                {/* Table of Contents */}
+                {headings.length > 0 && (
+                  <nav className="bg-brand-cream rounded-xl p-5">
+                    <h3 className="flex items-center gap-2 font-display text-sm font-bold text-brand-navy mb-3">
+                      <List className="w-4 h-4 text-brand-gold" />
+                      In this article
+                    </h3>
+                    <ul className="space-y-1.5">
+                      {headings.map((h) => (
+                        <li key={h.id}>
+                          <a
+                            href={`#${h.id}`}
+                            className="block text-sm text-brand-slate hover:text-brand-gold transition-colors py-0.5 pl-3 border-l-2 border-transparent hover:border-brand-gold"
+                          >
+                            {h.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                )}
+
                 {/* Author Card */}
                 <div className="bg-brand-cream rounded-xl p-6 text-center">
                   <Image
