@@ -69,6 +69,19 @@ export default function BlogPostPage({ params }: PageProps) {
 
   const latestListings = listings.slice(0, 3);
 
+  let sectionCounter = 0;
+  const tocHeadings: { id: string; text: string }[] = [];
+  const contentWithIds = post.content.replace(
+    /<h2([^>]*)>([^<]+)<\/h2>/g,
+    (_match, attrs, text) => {
+      const idMatch = attrs.match(/id="([^"]*)"/);
+      const id = idMatch ? idMatch[1] : `section-${sectionCounter}`;
+      sectionCounter++;
+      tocHeadings.push({ id, text: text.trim() });
+      return `<h2${attrs.includes("id=") ? attrs : ` id="${id}"${attrs}`}>${text}</h2>`;
+    }
+  );
+
   const shareUrl = `https://shefa.ae/blog/${post.slug}`;
 
   return (
@@ -152,7 +165,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   prose-blockquote:border-l-brand-gold prose-blockquote:bg-brand-cream prose-blockquote:rounded-r-xl prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:not-italic
                   prose-blockquote:text-brand-navy prose-blockquote:font-display
                 "
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: contentWithIds }}
               />
 
               {/* Tags */}
@@ -262,6 +275,24 @@ export default function BlogPostPage({ params }: PageProps) {
                   </div>
                 </div>
               )}
+
+              {/* CTA Banner */}
+              <div className="mt-12 bg-brand-navy rounded-xl p-8 text-center">
+                <h3 className="font-display text-xl font-bold text-white mb-2">
+                  Looking for Properties?
+                </h3>
+                <p className="text-white/70 text-sm mb-5">
+                  Browse our curated selection of premium properties across the
+                  UAE.
+                </p>
+                <Link
+                  href="/listings"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-brand-gold text-brand-navy font-semibold rounded-lg hover:bg-brand-gold-400 transition-colors text-sm"
+                >
+                  Browse Listings
+                  <ArrowLeft className="w-4 h-4 rotate-180" />
+                </Link>
+              </div>
             </article>
 
             {/* Sidebar (30%) */}
@@ -287,6 +318,26 @@ export default function BlogPostPage({ params }: PageProps) {
                     Get in Touch
                   </Link>
                 </div>
+
+                {/* Table of Contents */}
+                {tocHeadings.length > 0 && (
+                  <div className="bg-white rounded-xl border border-gray-100 p-5">
+                    <h3 className="font-display text-sm font-bold text-brand-navy uppercase tracking-wider mb-3">
+                      In This Article
+                    </h3>
+                    <nav className="space-y-2">
+                      {tocHeadings.map((heading) => (
+                        <a
+                          key={heading.id}
+                          href={`#${heading.id}`}
+                          className="block text-sm text-brand-slate hover:text-brand-gold transition-colors pl-3 border-l-2 border-transparent hover:border-brand-gold"
+                        >
+                          {heading.text}
+                        </a>
+                      ))}
+                    </nav>
+                  </div>
+                )}
 
                 {/* Latest Listings */}
                 <div>
