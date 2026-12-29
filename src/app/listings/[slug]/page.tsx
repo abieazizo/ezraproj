@@ -21,7 +21,6 @@ import {
   Hash,
   Clock,
   Activity,
-  ExternalLink,
   Building,
   TreePine,
   GraduationCap,
@@ -42,6 +41,11 @@ const PropertyGallery = dynamic(
 
 const MortgageCalculator = dynamic(
   () => import("@/components/property/MortgageCalculator"),
+  { ssr: false }
+);
+
+const LeafletMap = dynamic(
+  () => import("@/components/property/LeafletMap"),
   { ssr: false }
 );
 
@@ -135,7 +139,7 @@ export default function PropertyDetailPage({ params }: PageProps) {
 
       <div className="min-h-screen bg-brand-cream/50">
         {/* Breadcrumb */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-4">
           <nav className="flex items-center gap-1.5 text-sm text-brand-slate flex-wrap">
             <Link
               href="/"
@@ -362,26 +366,13 @@ export default function PropertyDetailPage({ params }: PageProps) {
                   Location
                 </h2>
 
-                {/* Map placeholder */}
-                <div className="relative bg-white rounded-xl overflow-hidden border border-gray-200 h-[300px] flex flex-col items-center justify-center">
-                  <MapPin className="w-10 h-10 text-brand-gold mb-3" />
-                  <p className="text-brand-navy font-semibold mb-1">
-                    {property.location.address}
-                  </p>
-                  <p className="text-sm text-brand-slate mb-4">
-                    {property.location.neighborhood},{" "}
-                    {property.location.city}
-                  </p>
-                  <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${property.location.lat},${property.location.lng}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-brand-gold text-white text-sm font-semibold rounded-lg hover:bg-brand-gold-400 transition-colors"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    View on Google Maps
-                  </a>
-                </div>
+                <LeafletMap
+                  lat={property.location.lat}
+                  lng={property.location.lng}
+                  zoom={property.location.mapZoom || 15}
+                  markerLabel={property.location.address}
+                  className="h-[400px] w-full rounded-xl overflow-hidden border border-gray-200"
+                />
 
                 {/* Nearby Places */}
                 <div className="bg-white rounded-xl p-6 shadow-card">
