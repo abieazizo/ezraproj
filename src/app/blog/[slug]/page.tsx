@@ -12,6 +12,29 @@ interface PageProps {
   params: { slug: string };
 }
 
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+function extractHeadings(html: string): { text: string; id: string }[] {
+  const matches = html.matchAll(/<h2[^>]*>(.*?)<\/h2>/gi);
+  return Array.from(matches).map((m) => {
+    const text = m[1].replace(/<[^>]+>/g, "");
+    return { text, id: slugifyHeading(text) };
+  });
+}
+
+function addHeadingIds(html: string): string {
+  return html.replace(/<h2([^>]*)>(.*?)<\/h2>/gi, (_match, attrs, content) => {
+    const text = content.replace(/<[^>]+>/g, "");
+    const id = slugifyHeading(text);
+    return `<h2${attrs} id="${id}">${content}</h2>`;
+  });
+}
+
 function getPostBySlug(slug: string) {
   return blogPosts.find((p) => p.slug === slug);
 }
@@ -70,6 +93,9 @@ export default function BlogPostPage({ params }: PageProps) {
   const latestListings = listings.slice(0, 3);
 
   const shareUrl = `https://shefa.ae/blog/${post.slug}`;
+
+  const headings = extractHeadings(post.content);
+  const contentWithIds = addHeadingIds(post.content);
 
   return (
     <>
@@ -152,7 +178,7 @@ export default function BlogPostPage({ params }: PageProps) {
                   prose-blockquote:border-l-brand-gold prose-blockquote:bg-brand-cream prose-blockquote:rounded-r-xl prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:not-italic
                   prose-blockquote:text-brand-navy prose-blockquote:font-display
                 "
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: contentWithIds }}
               />
 
               {/* Tags */}
@@ -287,6 +313,26 @@ export default function BlogPostPage({ params }: PageProps) {
                     Get in Touch
                   </Link>
                 </div>
+
+                {/* Table of Contents */}
+                {headings.length > 0 && (
+                  <div className="bg-white rounded-xl shadow-card p-6">
+                    <h3 className="font-display text-lg font-bold text-brand-navy mb-4">
+                      In this article
+                    </h3>
+                    <nav className="space-y-1">
+                      {headings.map((h) => (
+                        <a
+                          key={h.id}
+                          href={`#${h.id}`}
+                          className="block border-l-2 border-brand-gold/30 pl-3 py-1.5 text-sm text-brand-slate hover:text-brand-gold hover:border-brand-gold transition-all duration-200"
+                        >
+                          {h.text}
+                        </a>
+                      ))}
+                    </nav>
+                  </div>
+                )}
 
                 {/* Latest Listings */}
                 <div>

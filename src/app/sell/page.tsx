@@ -9,10 +9,17 @@ import {
   Zap,
   TrendingUp,
   Heart,
+  Star,
+  Quote,
 } from "lucide-react";
 import SectionHeader from "@/components/ui-custom/SectionHeader";
+import { testimonials } from "@/data/testimonials";
 import ValuationForm from "./ValuationForm";
 import SellFAQ from "./SellFAQ";
+
+const sellerTestimonials = testimonials
+  .filter((t) => t.role === "Seller" || t.role === "Homeowner")
+  .slice(0, 2);
 
 export const metadata: Metadata = {
   title: "Sell Your Property",
@@ -201,8 +208,57 @@ export default function SellPage() {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* Seller Testimonials */}
       <section className="py-20 bg-brand-cream">
+        <div className="max-w-5xl mx-auto px-4">
+          <SectionHeader
+            eyebrow="Success Stories"
+            title="What Our Sellers Say"
+          />
+
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8">
+            {sellerTestimonials.map((t) => (
+              <div
+                key={t.id}
+                className="bg-white rounded-xl shadow-card p-8 flex flex-col"
+              >
+                <Quote className="w-8 h-8 text-brand-gold/20 mb-4" />
+                <div className="flex gap-0.5 mb-4">
+                  {Array.from({ length: t.rating }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className="w-4 h-4 fill-brand-gold text-brand-gold"
+                    />
+                  ))}
+                </div>
+                <p className="text-brand-navy leading-relaxed flex-1 font-display italic">
+                  &ldquo;{t.content}&rdquo;
+                </p>
+                <div className="mt-6 flex items-center gap-4 pt-4 border-t border-brand-cream">
+                  <Image
+                    src={t.photo}
+                    alt={t.name}
+                    width={48}
+                    height={48}
+                    className="rounded-full object-cover"
+                  />
+                  <div>
+                    <p className="font-semibold text-brand-navy text-sm">
+                      {t.name}
+                    </p>
+                    <p className="text-brand-slate text-xs">
+                      {t.role} &middot; {t.location}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4">
           <SectionHeader
             eyebrow="Common Questions"
